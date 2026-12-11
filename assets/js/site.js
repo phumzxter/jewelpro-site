@@ -1,28 +1,40 @@
 /* jewelpro.ai landing page: small progressive enhancements, no dependencies */
 (function () {
   var doc = document.documentElement;
-  doc.classList.add('js');
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var canWatch = 'IntersectionObserver' in window;
 
-  // Nav hairline after scrolling
+  // Nav: hairline after scrolling, phone menu
   var nav = document.querySelector('.nav');
+  var menuBtn = document.querySelector('.menu-btn');
   function onScroll() { if (nav) nav.classList.toggle('scrolled', window.scrollY > 8); }
   window.addEventListener('scroll', onScroll, { passive: true });
   onScroll();
+  function setMenu(open) {
+    nav.classList.toggle('open', open);
+    menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+  }
+  if (nav && menuBtn) {
+    menuBtn.addEventListener('click', function () { setMenu(!nav.classList.contains('open')); });
+    nav.querySelectorAll('.nav-links a').forEach(function (a) {
+      a.addEventListener('click', function () { setMenu(false); });
+    });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') setMenu(false); });
+  }
 
-  // Photo / model comparison sliders
+  // Photo / model comparison slider
   document.querySelectorAll('.compare').forEach(function (box) {
     var input = box.querySelector('input');
     if (!input) return;
     function set(v) { box.style.setProperty('--pos', v + '%'); }
     input.addEventListener('input', function () { box.dataset.touched = '1'; set(input.value); });
     set(input.value);
-    if (reduce || !('IntersectionObserver' in window)) return;
+    if (reduce || !canWatch) return;
     // One gentle sweep the first time it is seen, so people know it moves
     var io = new IntersectionObserver(function (es) {
       if (!es[0].isIntersecting) return;
       io.disconnect();
-      var from = 88, to = +input.value, t0 = null, dur = 1700;
+      var from = 78, to = +input.value, t0 = null, dur = 1600;
       function step(t) {
         if (box.dataset.touched) return;
         if (t0 === null) t0 = t;
@@ -31,35 +43,16 @@
         if (k < 1) requestAnimationFrame(step);
       }
       set(from);
-      setTimeout(function () { requestAnimationFrame(step); }, 500);
+      setTimeout(function () { requestAnimationFrame(step); }, 600);
     }, { threshold: 0.5 });
     io.observe(box);
   });
 
-  if (!('IntersectionObserver' in window)) {
-    document.querySelectorAll('.rv').forEach(function (el) { el.classList.add('in'); });
-    document.querySelectorAll('.step').forEach(function (el) { el.classList.add('on'); });
-    return;
-  }
-
-  // Reveal on scroll
+  // Reveal on scroll (content stays visible without this)
+  if (reduce || !canWatch) return;
+  doc.classList.add('anim');
   var rio = new IntersectionObserver(function (es) {
     es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); rio.unobserve(e.target); } });
-  }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+  }, { rootMargin: '0px 0px -6% 0px', threshold: 0.05 });
   document.querySelectorAll('.rv').forEach(function (el) { rio.observe(el); });
-
-  // How it works: the step nearest the middle of the screen drives the sticky picture
-  var steps = [].slice.call(document.querySelectorAll('.step'));
-  var panels = [].slice.call(document.querySelectorAll('.stage .panel'));
-  function activate(i) {
-    steps.forEach(function (s, k) { s.classList.toggle('on', k === i); });
-    panels.forEach(function (p, k) { p.classList.toggle('on', k === i); });
-  }
-  if (steps.length) {
-    activate(0);
-    var sio = new IntersectionObserver(function (es) {
-      es.forEach(function (e) { if (e.isIntersecting) activate(steps.indexOf(e.target)); });
-    }, { rootMargin: '-45% 0px -45% 0px', threshold: 0 });
-    steps.forEach(function (s) { sio.observe(s); });
-  }
 })();

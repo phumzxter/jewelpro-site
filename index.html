@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>jewelpro.ai | From a photo to a castable jewelry CAD model</title>
-<meta name="description" content="Upload a photo of a ring, pendant or earring and get a real, watertight 3D model in minutes. Edit it in plain words, check it for casting, and export STL, 3MF, STEP or Rhino 3DM. Free to try.">
+<meta name="description" content="Upload a photo of a ring, pendant or earring and get a real, watertight 3D model in minutes. Edit it in plain words and export STL, 3MF, STEP or Rhino 3DM. Free to try.">
 <meta name="theme-color" content="#f5f2ea">
 <link rel="canonical" href="https://jewelpro.ai/">
 <meta property="og:type" content="website">
@@ -23,7 +23,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..500;1,9..144,300..500&family=Geist:wght@300..600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="assets/img/hero-model.webp">
 <link rel="stylesheet" href="assets/css/site.css">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"jewelpro.ai","applicationCategory":"DesignApplication","operatingSystem":"Web, macOS","description":"AI jewelry CAD that turns a photo into a watertight, castable 3D model.","url":"https://jewelpro.ai/","offers":[{"@type":"Offer","name":"Free","price":"0","priceCurrency":"USD"},{"@type":"Offer","name":"Silver","price":"2.99","priceCurrency":"USD"},{"@type":"Offer","name":"Gold","price":"9.99","priceCurrency":"USD"},{"@type":"Offer","name":"Platinum","price":"24.99","priceCurrency":"USD"}]}</script>
@@ -34,17 +34,18 @@
 <header class="nav">
   <div class="wrap nav-in">
     <a class="brand" href="#top" aria-label="jewelpro.ai home"><img src="assets/logo.svg" alt="jewelpro.ai" width="143" height="27"></a>
-    <nav class="nav-links" aria-label="Sections">
+    <nav class="nav-links" id="menu" aria-label="Sections">
       <a href="#how">How it works</a>
       <a href="#castable">Castable</a>
-      <a href="#features">Features</a>
       <a href="#gallery">Gallery</a>
       <a href="#pricing">Pricing</a>
       <a href="#faq">FAQ</a>
+      <a class="m-only" href="https://jewelpro.ai/pages/login">Log in</a>
     </nav>
     <div class="nav-cta">
       <a class="login" href="https://jewelpro.ai/pages/login">Log in</a>
-      <a class="btn btn-ink btn-sm" href="https://jewelpro.ai/pages/login">Try free</a>
+      <a class="btn btn-sm" href="https://jewelpro.ai/pages/login">Try free</a>
+      <button class="menu-btn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu"><span></span><span></span></button>
     </div>
   </div>
 </header>
@@ -52,149 +53,74 @@
 <main id="main">
 <section class="hero" id="top">
   <div class="wrap hero-grid">
-    <div>
-      <span class="eyebrow rv">AI jewelry CAD</span>
-      <h1 class="serif rv" style="--d:.06s">A photo in.<br><em>Castable CAD</em> out.</h1>
-      <p class="lede rv" style="--d:.12s">Upload a photo of a piece, add the sizes you know, and jewelpro builds a real 3D model of it: watertight, editable in plain words, and ready for your caster to check. Minutes, not days at the CAD desk.</p>
-      <div class="hero-cta rv" style="--d:.18s">
-        <a class="btn btn-ink" href="https://jewelpro.ai/pages/login">Try free — 160 credits <svg class="arr" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10m-4-4 4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
-        <a class="link" href="#how">See how it works <svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10m-4-4 4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
+    <div class="hero-txt">
+      <h1 class="rv">A photo in.<br>Castable CAD out.</h1>
+      <p class="lede rv" style="--d:.08s">Upload a photo of your jewelry. Get a watertight 3D model in minutes.</p>
+      <div class="cta-row rv" style="--d:.16s">
+        <a class="btn" href="https://jewelpro.ai/pages/login">Try free <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10m-4-4 4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.3"/></svg></a>
+        <span class="cta-note">160 free credits to start</span>
       </div>
-      <p class="hero-note rv" style="--d:.24s">Exports STL · 3MF · STEP · Rhino 3DM</p>
     </div>
-    <div class="rv" style="--d:.15s">
-      <div class="compare">
-        <img src="assets/img/hero-model.webp" alt="3D model of an emerald-cut bezel ring with a split band of small pink stones, built by jewelpro" width="1100" height="1100">
+    <figure class="hero-fig rv" style="--d:.1s">
+      <div class="compare tile">
+        <img src="assets/img/hero-model.webp" alt="3D model of an emerald-cut bezel ring with a split band of small pink stones" width="1100" height="1100" class="r">
         <div class="top"><img src="assets/img/hero-photo.webp" alt="Photo of the original ring: an emerald-cut pink stone in a rose gold bezel on a split band" width="1100" height="1100"></div>
-        <span class="tag l">Photo</span><span class="tag r">3D model</span>
-        <input type="range" min="4" max="96" value="52" step="0.1" aria-label="Slide between the photo and the 3D model">
-        <div class="bar"><div class="knob"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M7 5 3 10l4 5m6-10 4 5-4 5" fill="none" stroke="#15171a" stroke-width="1.5"/></svg></div></div>
+        <input type="range" min="4" max="96" value="50" step="0.1" aria-label="Slide between the photo and the 3D model">
+        <div class="bar" aria-hidden="true"><span class="knob"><svg width="18" height="18" viewBox="0 0 20 20"><path d="M7.5 6 4 10l3.5 4m5-8 3.500 4-3.500 4" fill="none" stroke="currentColor" stroke-width="1.3"/></svg></span></div>
       </div>
-      <div class="specs">
-        <div><b>10 × 6.5 mm</b>emerald cut, bezel</div>
-        <div><b>21 stones</b>2.98 ct in total</div>
-        <div><b>6.26 g</b>in 18k rose gold</div>
-        <div><b>Watertight</b>one closed piece</div>
-      </div>
-      <p class="hero-cap">One photo of our own ring, and the model jewelpro built from it. Sizes are read from the photo unless you supply them.</p>
-    </div>
-  </div>
-</section>
-
-<section class="facts" aria-label="At a glance">
-  <div class="wrap">
-    <ul>
-      <li class="rv"><b>15</b><span>design families, from solitaires to signets</span></li>
-      <li class="rv" style="--d:.06s"><b>27</b><span>gem cuts with real facets, brilliant to old mine</span></li>
-      <li class="rv" style="--d:.12s"><b>40+</b><span>gem types, from lab-grown diamond to opal and pearl</span></li>
-      <li class="rv" style="--d:.18s"><b>4</b><span>export formats for print, casting and CAD</span></li>
-    </ul>
+      <figcaption><span>Photo</span><span>3D model</span></figcaption>
+    </figure>
   </div>
 </section>
 
 <section class="sec" id="how">
   <div class="wrap">
-    <div class="sec-head">
-      <span class="eyebrow rv">How it works</span>
-      <h2 class="serif h2 rv">Five steps from a picture to the bench.</h2>
-      <p class="lede rv">Every image below is the same ring, a phone photo of one of our own pieces, going through the app.</p>
-    </div>
-    <div class="how-grid"><div class="stage rv"><div class="panel on"><img src="assets/img/b11-photo.webp" alt="A phone photo of an oval pink stone ring with a halo of small colored stones" width="720" height="720" loading="lazy" decoding="async"><div class="chips"><span class="chip ok">Photo added</span><span class="chip">+ ring size</span><span class="chip">+ stone size</span><span class="chip">+ band width</span></div></div><div class="panel"><img src="assets/img/b11-photo.webp" alt="The same photo being read by the AI" width="720" height="720" loading="lazy" decoding="async"><div class="scan" aria-hidden="true"></div><div class="ui bl"><h4>What it read</h4><dl><dt>Style</dt><dd>Halo ring</dd><dt>Center</dt><dd>Oval, 4 V-claws</dd><dt>Halo</dt><dd>28 stones, three colors</dd><dt>Band</dt><dd>1.8 mm, comfort fit</dd><dt>Metal</dt><dd>14k rose gold</dd></dl></div></div><div class="panel"><img src="assets/img/b11-model.webp" alt="The 3D model jewelpro built from the photo, shown from the same angle" width="720" height="720" loading="lazy" decoding="async"><div class="chips"><span class="chip ok">Watertight</span><span class="chip">29 stones · 2.63 ct</span><span class="chip">2.71 g in 14k rose</span></div></div><div class="panel"><img src="assets/img/b11-remodel.webp" alt="The same ring after one typed change: a blue sapphire center in platinum" width="720" height="720" loading="lazy" decoding="async"><div class="ui wide"><div class="prompt"><span class="q">Make the center a blue sapphire, in platinum.</span><span class="go" aria-hidden="true"><svg class="arr" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10m-4-4 4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></span></div><div class="sub">2 things changed. Everything else stayed exactly as it was.</div></div></div><div class="panel"><img src="assets/img/b11-beauty-light.webp" alt="The finished model from a three-quarter view" width="720" height="720" loading="lazy" decoding="async"><div class="ui br"><h4>Download</h4><ul class="files"><li><span>ring_casting.stl</span><span>print / cast</span></li><li><span>ring_casting.3mf</span><span>print / cast</span></li><li><span>ring_design.step</span><span>any CAD</span></li><li><span>ring_design.3dm</span><span>Rhino</span></li><li><span>customer quote</span><span>one price</span></li></ul></div></div></div><ol class="steps"><li class="step on"><span class="n">01</span><h3>Start with a photo</h3><p>Upload a picture of a piece, or describe it in words. A straight-on phone photo is enough. If you know the ring size, the center stone or the band width, add them and the model is built to those numbers.</p><div class="fig"><img src="assets/img/b11-photo.webp" alt="A phone photo of an oval pink stone ring with a halo of small colored stones" width="720" height="720" loading="lazy" decoding="async"><div class="chips"><span class="chip ok">Photo added</span><span class="chip">+ ring size</span><span class="chip">+ stone size</span><span class="chip">+ band width</span></div></div></li><li class="step"><span class="n">02</span><h3>The AI reads the design</h3><p>Vision AI works out what it is looking at: the style, each stone's shape and setting, the halo, the shoulders, the metal. It reads a design the way a bench jeweler would describe it, not as a cloud of pixels.</p><div class="fig"><img src="assets/img/b11-photo.webp" alt="The same photo being read by the AI" width="720" height="720" loading="lazy" decoding="async"><div class="scan" aria-hidden="true"></div><div class="ui bl"><h4>What it read</h4><dl><dt>Style</dt><dd>Halo ring</dd><dt>Center</dt><dd>Oval, 4 V-claws</dd><dt>Halo</dt><dd>28 stones, three colors</dd><dt>Band</dt><dd>1.8 mm, comfort fit</dd><dt>Metal</dt><dd>14k rose gold</dd></dl></div></div></li><li class="step"><span class="n">03</span><h3>A real model is built</h3><p>A parametric jewelry engine turns that reading into solid geometry: seats cut for every stone, claws, galleries, a sized finger hole. The model itself typically builds in about a second and comes out as one closed, watertight piece.</p><div class="fig"><img src="assets/img/b11-model.webp" alt="The 3D model jewelpro built from the photo, shown from the same angle" width="720" height="720" loading="lazy" decoding="async"><div class="chips"><span class="chip ok">Watertight</span><span class="chip">29 stones · 2.63 ct</span><span class="chip">2.71 g in 14k rose</span></div></div></li><li class="step"><span class="n">04</span><h3>Check it, then change it</h3><p>Check against the photo renders the model from the photo's own angle, compares the two and corrects what is off. Then adjust any detail with plain controls, or type the change you want and only that changes.</p><div class="fig"><img src="assets/img/b11-remodel.webp" alt="The same ring after one typed change: a blue sapphire center in platinum" width="720" height="720" loading="lazy" decoding="async"><div class="ui wide"><div class="prompt"><span class="q">Make the center a blue sapphire, in platinum.</span><span class="go" aria-hidden="true"><svg class="arr" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10m-4-4 4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></span></div><div class="sub">2 things changed. Everything else stayed exactly as it was.</div></div></div></li><li class="step"><span class="n">05</span><h3>Export for the bench</h3><p>Download a casting file, a CAD file for Rhino or MatrixGold, the metal weight in every alloy, a stone list with carat weights, and a one-price quote for your customer.</p><div class="fig"><img src="assets/img/b11-beauty-light.webp" alt="The finished model from a three-quarter view" width="720" height="720" loading="lazy" decoding="async"><div class="ui br"><h4>Download</h4><ul class="files"><li><span>ring_casting.stl</span><span>print / cast</span></li><li><span>ring_casting.3mf</span><span>print / cast</span></li><li><span>ring_design.step</span><span>any CAD</span></li><li><span>ring_design.3dm</span><span>Rhino</span></li><li><span>customer quote</span><span>one price</span></li></ul></div></div></li></ol></div>
+    <h2 class="rv">How it works</h2>
+    <ol class="steps"><li class="rv" style="--d:0.00s"><div class="tile"><img src="assets/img/b11-photo.webp" alt="A photo of an oval pink stone ring with a halo of small colored stones" width="720" height="720" loading="lazy" decoding="async" class="r"></div><span class="num">01</span><h3>Upload a photo</h3><p>Add any sizes you know.</p></li><li class="rv" style="--d:0.07s"><div class="tile"><img src="assets/img/b11-model.webp" alt="The 3D model built from that photo, seen from the same angle" width="720" height="720" loading="lazy" decoding="async" class="r"></div><span class="num">02</span><h3>Get the model</h3><p>A watertight 3D model, in minutes.</p></li><li class="rv" style="--d:0.14s"><div class="tile"><img src="assets/img/b11-remodel.webp" alt="The same ring with a blue sapphire center in platinum" width="720" height="720" loading="lazy" decoding="async" class="r"></div><span class="num">03</span><h3>Change it in words</h3><p>&ldquo;Blue sapphire, in platinum.&rdquo;</p></li><li class="rv" style="--d:0.21s"><div class="tile"><img src="assets/img/b11-beauty-light.webp" alt="The finished model in a three-quarter view" width="720" height="720" loading="lazy" decoding="async" class="r"></div><span class="num">04</span><h3>Download</h3><p>STL, 3MF, STEP or Rhino 3DM.</p></li></ol>
   </div>
 </section>
 
 <section class="sec dark" id="castable">
   <div class="wrap">
-    <div class="cast-top">
-      <div style="display:grid;gap:22px">
-        <span class="eyebrow rv">Made for manufacturing</span>
-        <h2 class="serif h2 rv">Built to be cast,<br><em>not just admired.</em></h2>
-      </div>
-      <p class="lede rv">Most AI 3D tools give you a pretty shape. jewelpro gives you geometry a workshop can use: solid metal, a cut seat under every stone, and a version of the file made for the setter.</p>
+    <div class="head center">
+      <h2 class="rv">Built to be cast.</h2>
+      <p class="lede rv">Solid metal, a seat under every stone, and a casting file with the claws left open for the setter.</p>
     </div>
-    <div class="cast-grid">
-      <div class="claws rv">
-        <figure><img src="assets/img/claws-finished-dark.webp" alt="Close-up of a four-claw setting with the claws closed over the stone" width="640" height="640" loading="lazy" decoding="async"><figcaption><b>As worn</b>Claws closed over the crown, for renders and approvals.</figcaption></figure>
-        <figure><img src="assets/img/claws-casting-dark.webp" alt="The same setting in the casting file, with the claws standing straight and open" width="640" height="640" loading="lazy" decoding="async"><figcaption><b>As cast</b>Claws left standing open, so the stone can be set.</figcaption></figure>
-      </div>
-      <div class="checks rv" style="--d:.1s">
-        <h3>Build checks, as the app reports them</h3>
-        <ul>
-          <li class="ok"><i></i><span>The metal is one closed, watertight piece, ready to print or cast.</span></li>
-          <li class="warn"><i></i><span>About 15.6 mm² of metal is thinner than 0.3 mm. Open the thin-spots map to see where.</span></li>
-          <li class="warn"><i></i><span>Prongs of 1.0 mm may be weak for an 8.5 mm stone; about 1.2 mm is typical.</span></li>
-          <li class="info"><i></i><span>28 small stones to set. Seats and light holes are cut.</span></li>
-        </ul>
-        <small>Real output for the halo ring shown above. Wall thickness is measured across the whole surface, not guessed.</small>
-      </div>
+    <div class="claws">
+      <figure class="rv"><img src="assets/img/claws-finished-dark.webp" alt="A four-claw setting with the claws closed over the stone" width="640" height="640" loading="lazy" decoding="async"><figcaption><b>Finished</b>Claws closed</figcaption></figure>
+      <figure class="rv" style="--d:.08s"><img src="assets/img/claws-casting-dark.webp" alt="The same setting in the casting file, with the claws standing open" width="640" height="640" loading="lazy" decoding="async"><figcaption><b>Casting</b>Claws open</figcaption></figure>
     </div>
-    <ul class="formats">
-      <li class="rv"><b>STL</b><span>Watertight mesh for any printer or casting house.</span></li>
-      <li class="rv" style="--d:.06s"><b>3MF</b><span>The cleanest print file, in millimeters.</span></li>
-      <li class="rv" style="--d:.12s"><b>STEP</b><span>Metal and stones as named solids for MatrixGold and other CAD.</span></li>
-      <li class="rv" style="--d:.18s"><b>3DM</b><span>Rhino file with layers, colors and carat weights on each stone.</span></li>
+    <ul class="formats rv">
+      <li><b>STL</b><span>Print and cast</span></li>
+      <li><b>3MF</b><span>Print and cast</span></li>
+      <li><b>STEP</b><span>MatrixGold and other CAD</span></li>
+      <li><b>3DM</b><span>Rhino</span></li>
     </ul>
-    <div class="honest rv">
-      <svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M11 2 20 11 11 20 2 11Z" fill="none" stroke="#d2ac74" stroke-width="1.4"/><path d="M11 7v5m0 2.6v.4" stroke="#d2ac74" stroke-width="1.5" fill="none"/></svg>
-      <p><strong style="font-weight:500">An honest note.</strong> Every model should still pass under a jeweler's or caster's eye before metal is poured. The checks catch thin walls and weak prongs; they do not replace a bench professional.</p>
-    </div>
+    <p class="note rv">Have a jeweler or caster check every model before casting.</p>
   </div>
 </section>
 
-<section class="sec" id="features">
+<section class="sec" id="gallery">
   <div class="wrap">
-    <div class="sec-head">
-      <span class="eyebrow rv">What is inside</span>
-      <h2 class="serif h2 rv">One studio, from first idea to customer quote.</h2>
+    <div class="head">
+      <h2 class="rv">Photo in. Model out.</h2>
+      <p class="lede rv">Our own rings, each built from a single photo.</p>
     </div>
-    <div class="bento">
-      <article class="tile t-a rv">
-        <div class="txt"><span class="k">JewelGen 3D</span><h3>Photo or words in. A production-minded model out.</h3><p>Show it a piece or describe one. It picks the right design family, sizes every part and builds the model. Then it checks its own work against your photo.</p><div class="modes"><span>Image → 3D</span><span>Text → 3D</span><span>Check against the photo</span></div></div>
-        <img src="assets/img/b09-beauty-light.webp" alt="Rendered model of a large radiant-cut red stone ring with a scalloped diamond halo" width="900" height="900" loading="lazy" decoding="async" class="cut">
-      </article>
-      <article class="tile t-b rv" style="--d:.06s"><span class="k">Remodel</span><h3>Change it by saying so.</h3><p>Type the change. Only that changes; every other measurement stays put.</p>
-        <div class="talk"><div>No halo, prongs only.</div><div class="a">halo: off</div><div>Make the band 2 mm and add milgrain.</div><div class="a">width 2.0 · milgrain: on</div></div></article>
-      <article class="tile t-c rv" style="--d:.12s"><span class="k">Gem viewer</span><h3>Stones that handle light like stones.</h3><p>Each stone is ray-traced through its real facets, so you see fire, brilliance and body color instead of gray glass.</p>
-        <div class="cuts"><span>brilliant</span><span>oval</span><span>pear</span><span>emerald</span><span>princess</span><span>radiant</span><span>cushion</span><span>hexagon</span><span>rose</span><span>old European</span></div></article>
-      <article class="tile t-d rv">
-        <div class="txt"><span class="k">Weight and quote</span><h3>Know the metal before you promise a price.</h3>
-          <ul class="weights"><li><span>Sterling silver</span><span>4.28 g</span></li><li><span>14k yellow gold</span><span>5.40 g</span></li><li><span>18k rose gold</span><span>6.26 g</span></li><li><span>Platinum 950</span><span>8.55 g</span></li></ul>
-          <small>The ring at the top of this page, weighed from its volume. Add your costs and markup for a one-price customer quote and an internal workshop sheet.</small></div>
-        <div class="pic"><img src="assets/img/b04-beauty-light.webp" alt="Three-quarter render of the emerald-cut bezel ring in rose gold" width="900" height="900" loading="lazy" decoding="async" class="cut"></div>
-      </article>
-      <article class="tile t-e rv" style="--d:.06s"><span class="k">Every detail, plain controls</span><h3>Carat weight, ring size, claws, halo, shoulders, finish.</h3><p>The basics sit up front, the finer options one fold away. Change the stone and the seat, claws and gallery rebuild around it.</p><div class="ctl" aria-hidden="true"><div><span>Carat weight</span><i style="--v:46%"></i><b>2.00 ct</b></div><div><span>Ring size</span><i style="--v:58%"></i><b>US 7</b></div><div><span>Prongs</span><i style="--v:33%"></i><b>4</b></div></div>
-        <div class="cuts"><span>split shank</span><span>bypass</span><span>pavé</span><span>milgrain</span><span>bezel</span><span>V-claws</span><span>hammered</span><span>engraving</span><span>two-tone</span></div></article>
-      <article class="tile t-f rv"><span class="k">3D Model Viewer</span><h3>Open CAD files in a browser.</h3><p>No Rhino on this machine? Upload a jewelry CAD file and turn it around on any device. On Gold and up, send a shareable link.</p></article>
-      <article class="tile t-g rv" style="--d:.06s"><span class="k">AI Photo Studio</span><h3>Images and video for the listing.</h3><p>Generate product images from a description, and turn a jewelry photo into a short cinematic clip. No shoot, no models.</p></article>
-      <article class="tile t-h rv" style="--d:.12s"><span class="k">Web and Mac</span><h3>The same studio wherever you work.</h3><p>Runs in the browser and as a Mac app, from one codebase, so a design looks and behaves the same in both.</p></article>
-    </div>
+    <div class="pairs"><figure class="pair rv"><div class="imgs"><div class="tile"><img src="assets/img/b09-photo.webp" alt="Photo: Radiant-cut scalloped halo" width="720" height="720" loading="lazy" decoding="async"></div><div class="tile"><img src="assets/img/b09-model.webp" alt="3D model built from that photo" width="720" height="720" loading="lazy" decoding="async" class="r"></div></div><figcaption>Radiant-cut scalloped halo</figcaption></figure><figure class="pair rv"><div class="imgs"><div class="tile"><img src="assets/img/b12-photo.webp" alt="Photo: Flush-set oval with stars" width="720" height="720" loading="lazy" decoding="async"></div><div class="tile"><img src="assets/img/b12-model.webp" alt="3D model built from that photo" width="720" height="720" loading="lazy" decoding="async" class="r"></div></div><figcaption>Flush-set oval with stars</figcaption></figure><figure class="pair rv"><div class="imgs"><div class="tile"><img src="assets/img/b14-photo.webp" alt="Photo: Hexagon bezel, sunray shoulders" width="720" height="720" loading="lazy" decoding="async"></div><div class="tile"><img src="assets/img/b14-model.webp" alt="3D model built from that photo" width="720" height="720" loading="lazy" decoding="async" class="r"></div></div><figcaption>Hexagon bezel, sunray shoulders</figcaption></figure><figure class="pair rv"><div class="imgs"><div class="tile"><img src="assets/img/b13-photo.webp" alt="Photo: Emerald-cut halo, split shank" width="720" height="720" loading="lazy" decoding="async"></div><div class="tile"><img src="assets/img/b13-model.webp" alt="3D model built from that photo" width="720" height="720" loading="lazy" decoding="async" class="r"></div></div><figcaption>Emerald-cut halo, split shank</figcaption></figure><figure class="pair rv"><div class="imgs"><div class="tile"><img src="assets/img/b06-photo.webp" alt="Photo: Pear halo with accent stones" width="720" height="720" loading="lazy" decoding="async"></div><div class="tile"><img src="assets/img/b06-model.webp" alt="3D model built from that photo" width="720" height="720" loading="lazy" decoding="async" class="r"></div></div><figcaption>Pear halo with accent stones</figcaption></figure><figure class="pair rv"><div class="imgs"><div class="tile"><img src="assets/img/b08-photo.webp" alt="Photo: Three-stone bypass" width="720" height="720" loading="lazy" decoding="async"></div><div class="tile"><img src="assets/img/b08-model.webp" alt="3D model built from that photo" width="720" height="720" loading="lazy" decoding="async" class="r"></div></div><figcaption>Three-stone bypass</figcaption></figure></div>
   </div>
 </section>
 
-<section class="sec" id="gallery" style="padding-top:0">
+<section class="sec tint" id="pricing">
   <div class="wrap">
-    <div class="sec-head">
-      <span class="eyebrow rv">Photo to model</span>
-      <h2 class="serif h2 rv">Six photos in. Six models out.</h2>
-      <p class="lede rv">Rings from our own collection, photographed on phones and in the studio, beside the models the app built from them. Renders are straight from the app.</p>
+    <div class="head center">
+      <h2 class="rv">Start free.</h2>
+      <p class="lede rv">Every account starts with 160 credits.</p>
     </div>
-    <div class="pairs"><figure class="pair rv" style="--d:0.00s"><div class="imgs"><img src="assets/img/b09-photo.webp" alt="Photo: radiant-cut scalloped halo" width="720" height="720" loading="lazy" decoding="async"><img src="assets/img/b09-model.webp" alt="3D model built from that photo" width="720" height="720" loading="lazy" decoding="async"></div><figcaption><b>Radiant-cut scalloped halo</b><span>85 stones · 6.00 g 18k</span></figcaption></figure><figure class="pair rv" style="--d:0.08s"><div class="imgs"><img src="assets/img/b12-photo.webp" alt="Photo: flush-set oval, scattered stars" width="720" height="720" loading="lazy" decoding="async"><img src="assets/img/b12-model.webp" alt="3D model built from that photo" width="720" height="720" loading="lazy" decoding="async"></div><figcaption><b>Flush-set oval, scattered stars</b><span>15 stones · 9.18 g 18k</span></figcaption></figure><figure class="pair rv" style="--d:0.16s"><div class="imgs"><img src="assets/img/b14-photo.webp" alt="Photo: hexagon bezel, sunray shoulders" width="720" height="720" loading="lazy" decoding="async"><img src="assets/img/b14-model.webp" alt="3D model built from that photo" width="720" height="720" loading="lazy" decoding="async"></div><figcaption><b>Hexagon bezel, sunray shoulders</b><span>5 stones · 9.49 g 18k</span></figcaption></figure><figure class="pair rv" style="--d:0.00s"><div class="imgs"><img src="assets/img/b13-photo.webp" alt="Photo: emerald-cut halo, split shank" width="720" height="720" loading="lazy" decoding="async"><img src="assets/img/b13-model.webp" alt="3D model built from that photo" width="720" height="720" loading="lazy" decoding="async"></div><figcaption><b>Emerald-cut halo, split shank</b><span>52 stones · 3.71 g 14k</span></figcaption></figure><figure class="pair rv" style="--d:0.08s"><div class="imgs"><img src="assets/img/b06-photo.webp" alt="Photo: pear halo with accent stones" width="720" height="720" loading="lazy" decoding="async"><img src="assets/img/b06-model.webp" alt="3D model built from that photo" width="720" height="720" loading="lazy" decoding="async"></div><figcaption><b>Pear halo with accent stones</b><span>64 stones · 5.05 g 18k</span></figcaption></figure><figure class="pair rv" style="--d:0.16s"><div class="imgs"><img src="assets/img/b08-photo.webp" alt="Photo: three-stone bypass in wires" width="720" height="720" loading="lazy" decoding="async"><img src="assets/img/b08-model.webp" alt="3D model built from that photo" width="720" height="720" loading="lazy" decoding="async"></div><figcaption><b>Three-stone bypass in wires</b><span>3 stones · 6.22 g 18k</span></figcaption></figure></div>
-    <p class="gal-note">Each model was built from the single photo beside it, with no sizes supplied, then matched with Check against the photo. They are close reads of the design, not scans: look for the differences and you will find them.</p>
-  </div>
-</section>
-
-<section class="sec pricing" id="pricing">
-  <div class="wrap">
-    <div class="sec-head center">
-      <span class="eyebrow rv">Pricing</span>
-      <h2 class="serif h2 rv">Start free. Pay for what you make.</h2>
-      <p class="lede rv">Every account starts with 160 credits, enough for two photo-to-model builds or four from text.</p>
-    </div>
-    <div class="plans"><article class="plan rv" style="--d:0.00s"><h3>Free</h3><div class="price">$0</div><div class="cr">160 credits to start</div><ul><li>JewelGen 3D: photo or text to model</li><li>AI Photo Studio, images</li><li>3D Model Viewer</li></ul><a class="btn btn-line" href="https://jewelpro.ai/pages/login">Start free</a></article><article class="plan rv" style="--d:0.06s"><h3>Silver</h3><div class="price">$2.99<sub>/mo</sub></div><div class="cr">400 credits a month</div><ul><li>Everything in Free</li><li>AI Photo Studio, images and video</li></ul><a class="btn btn-line" href="https://jewelpro.ai/pages/login">Choose Silver</a></article><article class="plan best rv" style="--d:0.12s"><span class="flag">Best value</span><h3>Gold</h3><div class="price">$9.99<sub>/mo</sub></div><div class="cr">2,000 credits a month</div><ul><li>Everything in Silver</li><li>Shareable link for the 3D Model Viewer</li></ul><a class="btn btn-bone" href="https://jewelpro.ai/pages/login">Choose Gold</a></article><article class="plan rv" style="--d:0.18s"><h3>Platinum</h3><div class="price">$24.99<sub>/mo</sub></div><div class="cr">6,000 credits a month</div><ul><li>Everything in Gold</li><li>Lower credit cost on every generation</li></ul><a class="btn btn-line" href="https://jewelpro.ai/pages/login">Choose Platinum</a></article></div>
-    <div class="price-more">
-      <div class="panel-card rv">
-        <h3>What a generation costs</h3>
-        <p>Credits are spent only when you generate.</p>
+    <div class="plans"><article class="plan rv"><h3>Free</h3><div class="price">$0</div><div class="cr">160 credits to start</div><ul><li>JewelGen 3D: photo or text to model</li><li>AI Photo Studio, images</li><li>3D Model Viewer</li></ul><a class="btn btn-line" href="https://jewelpro.ai/pages/login">Start free</a></article><article class="plan rv"><h3>Silver</h3><div class="price">$2.99<sub>/mo</sub></div><div class="cr">400 credits a month</div><ul><li>Everything in Free</li><li>AI Photo Studio, images and video</li></ul><a class="btn btn-line" href="https://jewelpro.ai/pages/login">Choose Silver</a></article><article class="plan best rv"><span class="flag">Best value</span><h3>Gold</h3><div class="price">$9.99<sub>/mo</sub></div><div class="cr">2,000 credits a month</div><ul><li>Everything in Silver</li><li>Shareable link for the 3D Model Viewer</li></ul><a class="btn btn-bone" href="https://jewelpro.ai/pages/login">Choose Gold</a></article><article class="plan rv"><h3>Platinum</h3><div class="price">$24.99<sub>/mo</sub></div><div class="cr">6,000 credits a month</div><ul><li>Everything in Gold</li><li>Lower credit cost on every generation</li></ul><a class="btn btn-line" href="https://jewelpro.ai/pages/login">Choose Platinum</a></article></div>
+    
+    <div class="price-more rv">
+      <div>
+        <h3>Credits per generation</h3>
         <table>
           <thead><tr><th scope="col">Generation</th><th scope="col">Free, Silver, Gold</th><th scope="col">Platinum</th></tr></thead>
           <tbody>
@@ -205,9 +131,8 @@
           </tbody>
         </table>
       </div>
-      <div class="panel-card rv" style="--d:.08s">
+      <div>
         <h3>Top-ups</h3>
-        <p>One-time credits that never expire.</p>
         <ul class="tops">
           <li><b>$1</b><span>120 credits</span></li>
           <li><b>$5</b><span>700 credits</span></li>
@@ -220,38 +145,38 @@
 </section>
 
 <section class="sec" id="faq">
-  <div class="wrap faq-grid">
-    <div class="sec-head">
-      <span class="eyebrow rv">Questions</span>
-      <h2 class="serif h2 rv">Straight answers.</h2>
-      <p class="lede rv">What it does well, and where a jeweler still has the last word.</p>
-    </div>
-    <div class="rv"><details open><summary>Can I cast straight from the file?</summary><p>The files are built for it: one closed, watertight piece, with seats cut for every stone and a casting version that leaves the claws standing open so a setter can drop the stone in. The app also measures wall thickness and flags thin spots and weak prongs.</p><p>Even so, have a jeweler or your caster look over every model before it is cast. jewelpro gets you to that conversation in minutes. It does not replace it.</p></details><details><summary>How close will the model be to my photo?</summary><p>It rebuilds the design, not a scan of the object: the style, stone shapes, setting, proportions and details it has a template for. Sizes it has to guess from a photo are estimates, so give it the sizes you know. Check against the photo tightens the match, and you can correct anything by hand afterwards.</p></details><details><summary>What can it build today?</summary><p>Rings are the deepest: solitaire, halo, three-stone, toi et moi, pavé, eternity, plain and patterned bands, signets, Claddagh, plate and filigree rings. It also builds pendants, stud earrings, hoops and brooches. Standard designs come out closest. Intricate hand engraving and one-off sculptural work are approximated.</p></details><details><summary>What makes a good photo?</summary><p>One clear, straight-on view of the top of the piece, in even light, on a plain background. A side view helps if you have one. If the piece is on a hand, make sure the whole design is in frame and in focus.</p></details><details><summary>Which files do I get, and what opens them?</summary><p>STL and 3MF for printing and casting. STEP and Rhino 3DM for CAD, with metal and every stone as separate named bodies on their own layers, which is how MatrixGold, Rhino and most other CAD programs expect them.</p><p>One thing CAD users should know: the models are precise meshes, not NURBS surfaces. Stones come across with true flat facets; curved metal comes across as fine triangles.</p></details><details><summary>How do credits work?</summary><p>Each generation uses credits: 40 for text to 3D, 80 for image to 3D, 20 for a text-to-design image, 120 for a photo-to-video clip. Platinum pays a little less for each. Monthly plan credits reset at the end of each billing cycle. Top-up credits never expire.</p></details><details><summary>Do I need to know CAD?</summary><p>No. You change a design with labeled controls such as carat weight, ring size and number of prongs, or by typing what you want in plain words. If you do use CAD, take the STEP or 3DM file and carry on in your own software.</p></details></div>
+  <div class="wrap narrow">
+    <h2 class="rv">Questions</h2>
+    <div class="faq rv"><details><summary>Can I cast straight from the file?<i aria-hidden="true"></i></summary><p>The files are made for it: one watertight piece, a seat under every stone, and a casting version with open claws. Still, have a jeweler or caster check every model first.</p></details><details><summary>How close will it be to my photo?<i aria-hidden="true"></i></summary><p>It rebuilds the design; it is not a scan. Sizes read from a photo are estimates, so add the ones you know.</p></details><details><summary>What can it build?<i aria-hidden="true"></i></summary><p>Rings above all: solitaires, halos, three-stone, pav&eacute;, eternity bands and signets. Also pendants, stud earrings, hoops and brooches.</p></details><details><summary>Do I need to know CAD?<i aria-hidden="true"></i></summary><p>No. Change a design with simple controls, or type what you want.</p></details></div>
   </div>
 </section>
 
 <section class="final dark">
   <div class="wrap final-in">
     <div>
-      <span class="eyebrow rv">Ready when you are</span>
-      <h2 class="serif rv" style="margin-top:24px">Bring a photo.<br><em>Leave with a model.</em></h2>
-      <p class="lede rv">Your first 160 credits are free. That is two rings from photos, built, checked and ready to export.</p>
-      <a class="btn btn-bone rv" href="https://jewelpro.ai/pages/login">Try free — 160 credits <svg class="arr" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10m-4-4 4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
+      <h2 class="rv">Bring a photo.<br>Leave with a model.</h2>
+      <div class="cta-row rv">
+        <a class="btn btn-bone" href="https://jewelpro.ai/pages/login">Try free <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10m-4-4 4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.3"/></svg></a>
+        <span class="cta-note">160 free credits to start</span>
+      </div>
     </div>
-    <img src="assets/img/b12-beauty-dark.webp" alt="Rendered gold dome ring with a flush-set oval red stone and scattered diamonds" width="900" height="900" loading="lazy" decoding="async">
+    <img src="assets/img/b12-beauty-dark.webp" alt="Gold dome ring with a flush-set oval red stone and scattered diamonds" width="900" height="900" loading="lazy" decoding="async">
   </div>
 </section>
 </main>
 
-<footer>
-  <div class="wrap">
-    <div class="foot">
-      <div><img src="assets/logo-light.svg" alt="jewelpro.ai" width="137" height="26" loading="lazy"><p>AI jewelry CAD. From a photo to a castable model.</p></div>
-      <div><h4>Product</h4><ul><li><a href="#how">How it works</a></li><li><a href="#castable">Castable files</a></li><li><a href="#features">Features</a></li><li><a href="#pricing">Pricing</a></li></ul></div>
-      <div><h4>Company</h4><ul><li><a href="https://jewelpro.ai/pages/about">About</a></li><li><a href="https://jewelpro.ai/blog">Blog</a></li><li><a href="https://jewelpro.ai/pages/guide">User guide</a></li><li><a href="https://jewelpro.ai/pages/contact">Contact</a></li></ul></div>
-      <div><h4>Account</h4><ul><li><a href="https://jewelpro.ai/pages/login">Log in</a></li><li><a href="https://jewelpro.ai/pages/login">Start free</a></li><li><a href="#faq">FAQ</a></li></ul></div>
-    </div>
-    <div class="legal"><span>© 2026 jewelpro.ai. All rights reserved.</span><span>Have every model checked by a jeweler or caster before casting.</span></div>
+<footer class="dark">
+  <div class="wrap foot">
+    <img src="assets/logo-light.svg" alt="jewelpro.ai" width="127" height="24" loading="lazy">
+    <nav aria-label="Footer">
+      <a href="#pricing">Pricing</a>
+      <a href="https://jewelpro.ai/pages/about">About</a>
+      <a href="https://jewelpro.ai/pages/guide">User guide</a>
+      <a href="https://jewelpro.ai/blog">Blog</a>
+      <a href="https://jewelpro.ai/pages/contact">Contact</a>
+      <a href="https://jewelpro.ai/pages/login">Log in</a>
+    </nav>
+    <p class="legal">&copy; 2026 jewelpro.ai</p>
   </div>
 </footer>
 
