@@ -51,7 +51,7 @@
       if (!loading) {
         var v = (box.dataset.view || '30,20,0').split(',').map(Number);
         var tint = box.dataset.tint ? box.dataset.tint.split(',').map(Number) : undefined;
-        loading = import('../3d/hero3d.js').then(function (m) {
+        loading = import('../3d/hero3d.js?v=202612122141').then(function (m) {
           return m.mount(holder, { glb: box.dataset.glb, cat: box.dataset.cat, look: box.dataset.look, tint: tint,
             view: { az: v[0], el: v[1], roll: v[2] } });
         }).then(function (v3) { view3d = v3; return v3; }, function (err) {
@@ -124,7 +124,7 @@
     // without any work on the page while people slide
     if (holder && box.dataset.glb && window.matchMedia('(min-width: 1001px) and (pointer: fine)').matches) {
       window.addEventListener('load', function () { setTimeout(function () {
-        [box.dataset.glb, box.dataset.cat, box.dataset.look, 'assets/3d/three.module.min.js', 'assets/3d/viewer3d.js', 'assets/3d/hero3d.js']
+        [box.dataset.glb, box.dataset.cat, box.dataset.look, 'assets/3d/hero3d.js?v=202612122141']
           .forEach(function (u) { fetch(u).catch(function () {}); });
       }, 3500); });
     }
