@@ -146,6 +146,7 @@ h3 { font-weight: 400; font-size: 20px; line-height: 1.25; letter-spacing: -0.00
 .pairs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(36px, 5vw, 64px) clamp(20px, 3vw, 40px); }
 .pair .imgs { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; border-radius: var(--r); overflow: hidden; }
 .pair .tile { border-radius: 0; }
+.pair:last-child:nth-child(odd) { grid-column: 1 / -1; justify-self: center; width: calc(50% - clamp(10px, 1.5vw, 20px)); }
 .pair figcaption { margin-top: 16px; font-size: 16px; color: var(--ink-2); }
 
 /* Pricing */
@@ -231,6 +232,7 @@ footer { border-top: 1px solid rgba(239, 235, 226, 0.12); padding: 40px 0 44px; 
   .final-in > div { justify-items: center; text-align: center; }
   .final .cta-row { justify-content: center; }
   .pairs { grid-template-columns: 1fr; }
+  .pair:last-child:nth-child(odd) { width: 100%; }
   .price-more { grid-template-columns: 1fr; }
   .foot { flex-direction: column; align-items: flex-start; }
   .foot nav { gap: 0 24px; }
