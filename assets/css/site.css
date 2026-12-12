@@ -159,6 +159,18 @@ h3 { font-weight: 400; font-size: 20px; line-height: 1.25; letter-spacing: -0.00
 .pairs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(36px, 5vw, 64px) clamp(20px, 3vw, 40px); }
 .pair .imgs { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; border-radius: var(--r); overflow: hidden; }
 .pair .tile { border-radius: 0; }
+.tile.m3d { position: relative; touch-action: pan-y; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; }
+.tile.m3d .still { position: relative; transition: opacity .35s ease; }
+.tile.m3d .stage3d { position: absolute; inset: 0; opacity: 0; transition: opacity .35s ease; background: radial-gradient(ellipse at 50% 45%, #f7f6f3 0%, #efede8 55%, #e5e2dc 100%); }
+.tile.m3d .stage3d canvas { display: block; width: 100% !important; height: 100% !important; }
+.tile.m3d.is3d .stage3d { opacity: 1; }
+.tile.m3d.is3d .still { opacity: 0; }
+.tile.m3d.is3d { cursor: grab; }
+.tile.m3d.is3d.dragging { cursor: grabbing; }
+.tile.m3d .turn { position: absolute; right: 10px; bottom: 10px; z-index: 3; display: inline-flex; align-items: center; gap: 6px; min-height: 44px; min-width: 44px; justify-content: center; padding: 0 14px; border: 0; border-radius: 999px; background: rgba(255, 255, 255, 0.9); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); color: var(--ink); font: inherit; font-size: 14px; letter-spacing: 0.02em; white-space: nowrap; box-shadow: 0 4px 16px rgba(21, 23, 26, 0.16); cursor: pointer; transition: transform .2s ease; }
+.tile.m3d .turn:hover { transform: scale(1.05); }
+.tile.m3d .turn:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+.tile.m3d.loading .turn svg { animation: spin 1s linear infinite; }
 .pair:last-child:nth-child(odd) { grid-column: 1 / -1; justify-self: center; width: calc(50% - clamp(10px, 1.5vw, 20px)); }
 .pair figcaption { margin-top: 16px; font-size: 16px; color: var(--ink-2); }
 

@@ -51,7 +51,7 @@
       if (!loading) {
         var v = (box.dataset.view || '30,20,0').split(',').map(Number);
         var tint = box.dataset.tint ? box.dataset.tint.split(',').map(Number) : undefined;
-        loading = import('../3d/hero3d.js?v=202612122141').then(function (m) {
+        loading = import('../3d/hero3d.js?v=202612131010').then(function (m) {
           return m.mount(holder, { glb: box.dataset.glb, cat: box.dataset.cat, look: box.dataset.look, tint: tint,
             view: { az: v[0], el: v[1], roll: v[2] } });
         }).then(function (v3) { view3d = v3; return v3; }, function (err) {
@@ -124,7 +124,7 @@
     // without any work on the page while people slide
     if (holder && box.dataset.glb && window.matchMedia('(min-width: 1001px) and (pointer: fine)').matches) {
       window.addEventListener('load', function () { setTimeout(function () {
-        [box.dataset.glb, box.dataset.cat, box.dataset.look, 'assets/3d/hero3d.js?v=202612122141']
+        [box.dataset.glb, box.dataset.cat, box.dataset.look, 'assets/3d/hero3d.js?v=202612131010']
           .forEach(function (u) { fetch(u).catch(function () {}); });
       }, 3500); });
     }
@@ -147,6 +147,63 @@
       setTimeout(function () { requestAnimationFrame(step); }, 500);
     }, { threshold: 0.6 });
     io.observe(box);
+  });
+
+  // Gallery models: "3D" swaps the still picture for the real model, which turns when dragged (sideways on touch,
+  // so the page still scrolls). The button then reads "Back" and returns to the picture.
+  document.querySelectorAll('.tile.m3d').forEach(function (tile) {
+    var btn = tile.querySelector('.turn'), txt = btn.querySelector('span'), holder = tile.querySelector('.stage3d');
+    var loading = null, v3 = null, is3d = false, drag = null;
+    function load() {
+      if (!loading) {
+        var v = tile.dataset.view.split(',').map(Number), tint = tile.dataset.tint.split(',').map(Number);
+        loading = import('../3d/hero3d.js?v=202612131010').then(function (m) {
+          return m.mount(holder, { glb: tile.dataset.glb, cat: tile.dataset.cat, look: tile.dataset.look, tint: tint, fit: 0.98,
+            view: { az: v[0], el: v[1], roll: v[2] } });
+        }).then(function (x) { v3 = x; return x; }, function (err) { console.warn('3D view unavailable', err); btn.hidden = true; return null; });
+      }
+      return loading;
+    }
+    function enter() {
+      is3d = true; tile.classList.add('loading');
+      load().then(function (x) {
+        tile.classList.remove('loading');
+        if (!x || !is3d) return;
+        tile.classList.add('is3d'); txt.textContent = 'Back'; btn.setAttribute('aria-label', 'Back to the picture');
+        var n = 0;
+        (function spin() { if (!is3d || drag || n++ > 50) { x.release(); return; } x.drag(2.4, 0); requestAnimationFrame(spin); })();
+      });
+    }
+    function leave() {
+      is3d = false; txt.textContent = '3D'; btn.setAttribute('aria-label', 'Turn this model in 3D');
+      (v3 ? v3.home() : Promise.resolve()).then(function () { if (!is3d) tile.classList.remove('is3d'); });
+    }
+    btn.addEventListener('click', function () { if (is3d) leave(); else enter(); });
+    tile.addEventListener('pointerdown', function (e) {
+      if (btn.contains(e.target) || (e.button !== undefined && e.button !== 0)) return;
+      drag = { id: e.pointerId, x: e.clientX, y: e.clientY, lx: e.clientX, ly: e.clientY, live: e.pointerType === 'mouse' };
+      if (drag.live) { e.preventDefault(); if (is3d) { tile.setPointerCapture(e.pointerId); tile.classList.add('dragging'); } }
+    });
+    tile.addEventListener('pointermove', function (e) {
+      if (!drag || e.pointerId !== drag.id) return;
+      var dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+      if (!drag.live) {
+        if (Math.abs(dy) > 8 && Math.abs(dy) > Math.abs(dx)) { drag = null; return; }
+        if (Math.abs(dx) < 6) return;
+        drag.live = true;
+        if (is3d) { tile.setPointerCapture(e.pointerId); tile.classList.add('dragging'); }
+      }
+      if (!is3d) { if (Math.abs(dx) > 10) { drag = null; enter(); } return; }   // dragging the picture opens the 3D model
+      if (v3) v3.drag(e.clientX - drag.lx, e.clientY - drag.ly);
+      drag.lx = e.clientX; drag.ly = e.clientY;
+    });
+    function end(e) {
+      if (!drag || e.pointerId !== drag.id) return;
+      if (is3d && v3) v3.release();
+      drag = null; tile.classList.remove('dragging');
+    }
+    tile.addEventListener('pointerup', end);
+    tile.addEventListener('pointercancel', end);
   });
 
   // Reveal on scroll (content stays visible without this)

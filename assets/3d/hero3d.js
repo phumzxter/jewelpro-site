@@ -3,7 +3,7 @@
 import * as THREE from 'three';
 import { Stage, frameCamera } from './viewer3d.js';
 
-export async function mount(holder, { glb, cat, look, view, tint = [1.0, 0.8, 0.47] }) {
+export async function mount(holder, { glb, cat, look, view, tint = [1.0, 0.8, 0.47], fit = 0.78 }) {
   const [catJ, lookJ] = await Promise.all([fetch(cat).then(r => r.json()), fetch(look).then(r => r.json())]);
   const stage = new Stage({ cat: catJ, container: holder, alpha: true, pixelRatio: Math.min(window.devicePixelRatio || 1, 2) });
   stage.ctx.metalEnv = 'room';                 // soft room light: closer to the photo's warm gold than the app's black-flag tent
@@ -23,7 +23,7 @@ export async function mount(holder, { glb, cat, look, view, tint = [1.0, 0.8, 0.
   frameCamera(stage.cam, stage.box, view, 1.0);
   // keep the whole piece in frame whichever way it is turned
   const R = stage.box.getSize(new THREE.Vector3()).length() / 2;
-  const dMin = R / Math.sin(THREE.MathUtils.degToRad(stage.cam.fov) / 2) * 0.78;
+  const dMin = R / Math.sin(THREE.MathUtils.degToRad(stage.cam.fov) / 2) * fit;
   const dir = stage.cam.position.clone().sub(c).normalize();
   const dist = Math.max(stage.cam.position.distanceTo(c), dMin);
   stage.cam.position.copy(c).addScaledVector(dir, dist);
