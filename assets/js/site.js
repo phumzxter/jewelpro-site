@@ -22,29 +22,65 @@
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape') setMenu(false); });
   }
 
-  // Photo / model comparison slider
+  // Photo / model comparison slider: drag or tap anywhere on the picture, arrow keys on the hidden range
   document.querySelectorAll('.compare').forEach(function (box) {
     var input = box.querySelector('input');
-    if (!input) return;
-    function set(v) { box.style.setProperty('--pos', v + '%'); }
-    input.addEventListener('input', function () { box.dataset.touched = '1'; set(input.value); });
-    set(input.value);
+    var fig = box.closest('figure');
+    var labPhoto = fig && fig.querySelector('.lab-photo'), labModel = fig && fig.querySelector('.lab-model');
+    var pos = 50, touched = false, drag = null;
+    function set(v) {
+      pos = Math.max(0, Math.min(100, v));
+      box.style.setProperty('--pos', pos + '%');
+      if (input) input.value = pos;
+      if (labPhoto) { labPhoto.classList.toggle('on', pos > 62); labPhoto.classList.toggle('off', pos < 38); }
+      if (labModel) { labModel.classList.toggle('on', pos < 38); labModel.classList.toggle('off', pos > 62); }
+    }
+    function at(e) { var r = box.getBoundingClientRect(); return (e.clientX - r.left) / r.width * 100; }
+    function ease(on) { box.classList.toggle('easing', on); }
+    box.addEventListener('pointerdown', function (e) {
+      if (e.button !== undefined && e.button !== 0) return;
+      touched = true;
+      drag = { id: e.pointerId, x: e.clientX, y: e.clientY, live: e.pointerType === 'mouse' };
+      if (drag.live) { box.setPointerCapture(e.pointerId); box.classList.add('dragging'); ease(true); set(at(e)); e.preventDefault(); }
+    });
+    box.addEventListener('pointermove', function (e) {
+      if (!drag || e.pointerId !== drag.id) return;
+      if (!drag.live) {
+        // touch: only take over once the finger clearly moves sideways, so the page still scrolls
+        var dx = Math.abs(e.clientX - drag.x), dy = Math.abs(e.clientY - drag.y);
+        if (dy > 8 && dy > dx) { drag = null; return; }
+        if (dx < 6) return;
+        drag.live = true; box.setPointerCapture(e.pointerId); box.classList.add('dragging');
+      }
+      ease(false); set(at(e));
+    });
+    function end(e) {
+      if (!drag || e.pointerId !== drag.id) return;
+      if (!drag.live && e.type === 'pointerup') { ease(true); set(at(e)); }   // a tap jumps there
+      drag = null; box.classList.remove('dragging');
+    }
+    box.addEventListener('pointerup', end);
+    box.addEventListener('pointercancel', end);
+    if (input) input.addEventListener('input', function () { touched = true; ease(true); set(+input.value); });
+    set(50);
     if (reduce || !canWatch) return;
-    // One gentle sweep the first time it is seen, so people know it moves
+    // A gentle sweep the first time it is seen, so people know it moves
     var io = new IntersectionObserver(function (es) {
       if (!es[0].isIntersecting) return;
       io.disconnect();
-      var from = 78, to = +input.value, t0 = null, dur = 1600;
+      var keys = [[0, 50], [900, 80], [1900, 22], [2700, 50]], t0 = null;
+      function smooth(k) { return k < 0.5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2; }
       function step(t) {
-        if (box.dataset.touched) return;
+        if (touched) return;
         if (t0 === null) t0 = t;
-        var k = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - k, 4);
-        set(from + (to - from) * e);
-        if (k < 1) requestAnimationFrame(step);
+        var dt = t - t0, i = 1;
+        while (i < keys.length - 1 && dt > keys[i][0]) i++;
+        var a = keys[i - 1], b = keys[i], k = Math.min(1, (dt - a[0]) / (b[0] - a[0]));
+        ease(false); set(a[1] + (b[1] - a[1]) * smooth(k));
+        if (dt < keys[keys.length - 1][0]) requestAnimationFrame(step);
       }
-      set(from);
-      setTimeout(function () { requestAnimationFrame(step); }, 600);
-    }, { threshold: 0.5 });
+      setTimeout(function () { requestAnimationFrame(step); }, 500);
+    }, { threshold: 0.6 });
     io.observe(box);
   });
 
