@@ -3,7 +3,7 @@
 import * as THREE from 'three';
 import { Stage, frameCamera } from './viewer3d.js';
 
-export async function mount(holder, { glb, cat, look, view }) {
+export async function mount(holder, { glb, cat, look, view, tint = [1.0, 0.8, 0.47] }) {
   const [catJ, lookJ] = await Promise.all([fetch(cat).then(r => r.json()), fetch(look).then(r => r.json())]);
   const stage = new Stage({ cat: catJ, container: holder, alpha: true, pixelRatio: Math.min(window.devicePixelRatio || 1, 2) });
   stage.ctx.metalEnv = 'room';                 // soft room light: closer to the photo's warm gold than the app's black-flag tent
@@ -13,8 +13,8 @@ export async function mount(holder, { glb, cat, look, view }) {
   size();
   await stage.load(glb, lookJ);
   stage.setBackground('transparent');
-  // a paler, warmer gold than the app's 18k, matched by eye to the photo
-  stage.group.traverse(o => { if (o.isMesh && o.userData.kind === 'metal') o.material.color.setRGB(1.0, 0.8, 0.47); });
+  // metal colour matched by eye to the photo (paler, warmer than the app's F0)
+  stage.group.traverse(o => { if (o.isMesh && o.userData.kind === 'metal') o.material.color.setRGB(...tint); });
 
   // turn the model about its own centre, camera fixed at the photo's view
   const c = stage.box.getCenter(new THREE.Vector3());

@@ -22,32 +22,38 @@
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape') setMenu(false); });
   }
 
-  // Photo / model comparison: drag the handle (or tap, or arrow keys) to compare; drag the picture itself to turn the
-  // real 3D model (loaded on demand from assets/3d). Touch only takes over on a clear sideways move, so the page scrolls.
+  // Photo / model comparison. Drag anywhere on the picture (or tap, or arrow keys) to slide between the photo and the
+  // model; the line follows the finger exactly. "Turn in 3D" swaps the picture for the real 3D model (assets/3d, loaded
+  // on demand) that turns when dragged; "Back to the photo" returns. Touch only takes over on a clear sideways move.
   document.querySelectorAll('.compare').forEach(function (box) {
     var input = box.querySelector('input');
     var fig = box.closest('figure');
     var labPhoto = fig && fig.querySelector('.lab-photo'), labModel = fig && fig.querySelector('.lab-model');
     var turnBtn = box.querySelector('.turn'), turnTxt = turnBtn && turnBtn.querySelector('span');
     var holder = box.querySelector('.stage3d');
-    var pos = 50, touched = false, drag = null, view3d = null, loading = null, is3d = false;
-    function set(v) {
-      pos = Math.max(0, Math.min(100, v));
+    var pos = 50, want = 50, queued = false, touched = false, drag = null, view3d = null, loading = null, is3d = false;
+    function paint() {
+      queued = false; pos = want;
       box.style.setProperty('--pos', pos + '%');
       if (input) input.value = pos;
       if (labPhoto) { labPhoto.classList.toggle('on', pos > 62); labPhoto.classList.toggle('off', pos < 38); }
       if (labModel) { labModel.classList.toggle('on', pos < 38); labModel.classList.toggle('off', pos > 62); }
     }
+    function set(v, now) {
+      want = Math.max(0, Math.min(100, v));
+      if (now) paint(); else if (!queued) { queued = true; requestAnimationFrame(paint); }
+    }
     function at(e) { var r = box.getBoundingClientRect(); return (e.clientX - r.left) / r.width * 100; }
-    function nearBar(e) { var r = box.getBoundingClientRect(); return Math.abs(e.clientX - (r.left + r.width * pos / 100)) < 34; }
     function ease(on) { box.classList.toggle('easing', on); }
 
     function load3d() {
       if (!holder || !box.dataset.glb) return null;
       if (!loading) {
         var v = (box.dataset.view || '30,20,0').split(',').map(Number);
+        var tint = box.dataset.tint ? box.dataset.tint.split(',').map(Number) : undefined;
         loading = import('../3d/hero3d.js').then(function (m) {
-          return m.mount(holder, { glb: box.dataset.glb, cat: box.dataset.cat, look: box.dataset.look, view: { az: v[0], el: v[1], roll: v[2] } });
+          return m.mount(holder, { glb: box.dataset.glb, cat: box.dataset.cat, look: box.dataset.look, tint: tint,
+            view: { az: v[0], el: v[1], roll: v[2] } });
         }).then(function (v3) { view3d = v3; return v3; }, function (err) {
           console.warn('3D view unavailable', err); if (turnBtn) turnBtn.hidden = true; return null;
         });
@@ -57,33 +63,37 @@
     function enter3d() {
       if (is3d) return;
       is3d = true; touched = true;
-      if (!view3d) box.classList.add('loading');
+      box.classList.add('loading');
       var p = load3d();
-      if (!p) { is3d = false; return; }
+      if (!p) { is3d = false; box.classList.remove('loading'); return; }
       p.then(function (v3) {
         box.classList.remove('loading');
         if (!v3 || !is3d) return;
-        box.classList.add('is3d'); ease(true); set(0);
+        box.classList.add('is3d'); ease(true); set(0, true);
         if (turnTxt) turnTxt.textContent = 'Back to the photo';
+        // a slow half turn so it is clear the model moves
+        var n = 0;
+        (function spin() { if (!is3d || drag || n++ > 50) { v3.release(); return; } v3.drag(2.4, 0); requestAnimationFrame(spin); })();
       });
     }
-    function leave3d(to) {
+    function leave3d() {
       if (!is3d) return;
       is3d = false;
-      if (turnTxt) turnTxt.textContent = 'Drag to turn in 3D';
-      (view3d ? view3d.home() : Promise.resolve()).then(function () { if (!is3d) box.classList.remove('is3d'); });
-      if (to !== undefined) { ease(true); set(to); }
+      if (turnTxt) turnTxt.textContent = 'Turn in 3D';
+      (view3d ? view3d.home() : Promise.resolve()).then(function () {
+        if (is3d) return;
+        box.classList.remove('is3d'); ease(true); set(50, true);
+      });
     }
 
     box.addEventListener('pointerdown', function (e) {
       if (e.button !== undefined && e.button !== 0) return;
       if (turnBtn && turnBtn.contains(e.target)) return;
       touched = true;
-      var mode = nearBar(e) && !is3d ? 'slide' : 'turn';
-      drag = { id: e.pointerId, x: e.clientX, y: e.clientY, lx: e.clientX, ly: e.clientY, mode: mode, live: e.pointerType === 'mouse', moved: false };
+      drag = { id: e.pointerId, x: e.clientX, y: e.clientY, lx: e.clientX, ly: e.clientY, live: e.pointerType === 'mouse', moved: false };
       if (drag.live) {
         box.setPointerCapture(e.pointerId); box.classList.add('dragging'); e.preventDefault();
-        if (mode === 'slide') { ease(true); set(at(e)); }
+        if (!is3d) { ease(false); set(at(e), true); }      // the line jumps to the pointer and then follows it exactly
       }
     });
     box.addEventListener('pointermove', function (e) {
@@ -94,39 +104,29 @@
         if (Math.abs(dx) < 6) return;
         drag.live = true; box.setPointerCapture(e.pointerId); box.classList.add('dragging');
       }
-      if (!drag.moved && Math.hypot(dx, dy) > 4) drag.moved = true;
-      if (drag.mode === 'slide') { ease(false); set(at(e)); }
-      else if (drag.moved) {
-        enter3d();
-        if (view3d && is3d) view3d.drag(e.clientX - drag.lx, e.clientY - drag.ly);
-      }
+      drag.moved = true;
+      if (is3d) { if (view3d) view3d.drag(e.clientX - drag.lx, e.clientY - drag.ly); }
+      else { ease(false); set(at(e)); }
       drag.lx = e.clientX; drag.ly = e.clientY;
     });
     function end(e) {
       if (!drag || e.pointerId !== drag.id) return;
-      if (e.type === 'pointerup' && !drag.moved) {          // a tap: compare at that spot
-        if (is3d) leave3d(at(e)); else { ease(true); set(at(e)); }
-      } else if (drag.mode === 'turn' && view3d && is3d) view3d.release();
+      if (is3d) { if (view3d) view3d.release(); }
+      else if (e.type === 'pointerup' && !drag.moved && !drag.live) { ease(true); set(at(e), true); }   // a tap glides there
       drag = null; box.classList.remove('dragging');
     }
     box.addEventListener('pointerup', end);
     box.addEventListener('pointercancel', end);
-    if (input) input.addEventListener('input', function () { touched = true; if (is3d) leave3d(); ease(true); set(+input.value); });
-    if (turnBtn) turnBtn.addEventListener('click', function () {
-      if (is3d) { leave3d(50); return; }
-      enter3d();
-      // a slow half turn so it is clear the model moves
-      (loading || Promise.resolve()).then(function (v3) {
-        if (!v3 || !is3d) return;
-        var n = 0;
-        (function spin() { if (!is3d || drag || n++ > 60) { if (v3) v3.release(); return; } v3.drag(3, 0); requestAnimationFrame(spin); })();
-      });
-    });
-    set(50);
-    // fetch the 3D model once the page has settled, so the first drag turns it straight away
-    if (holder && box.dataset.glb) {
-      var later = window.requestIdleCallback || function (f) { setTimeout(f, 1200); };
-      window.addEventListener('load', function () { later(function () { load3d(); }, { timeout: 4000 }); });
+    if (input) input.addEventListener('input', function () { touched = true; if (is3d) leave3d(); else { ease(true); set(+input.value, true); } });
+    if (turnBtn) turnBtn.addEventListener('click', function () { if (is3d) leave3d(); else enter3d(); });
+    set(50, true);
+    // on bigger screens download (not prepare) the 3D files once the page has settled, so "Turn in 3D" opens quickly
+    // without any work on the page while people slide
+    if (holder && box.dataset.glb && window.matchMedia('(min-width: 1001px) and (pointer: fine)').matches) {
+      window.addEventListener('load', function () { setTimeout(function () {
+        [box.dataset.glb, box.dataset.cat, box.dataset.look, 'assets/3d/three.module.min.js', 'assets/3d/viewer3d.js', 'assets/3d/hero3d.js']
+          .forEach(function (u) { fetch(u).catch(function () {}); });
+      }, 3500); });
     }
     if (reduce || !canWatch) return;
     // A gentle sweep the first time it is seen, so people know it moves
@@ -141,7 +141,7 @@
         var dt = t - t0, i = 1;
         while (i < keys.length - 1 && dt > keys[i][0]) i++;
         var a = keys[i - 1], b = keys[i], k = Math.min(1, (dt - a[0]) / (b[0] - a[0]));
-        ease(false); set(a[1] + (b[1] - a[1]) * smooth(k));
+        ease(false); set(a[1] + (b[1] - a[1]) * smooth(k), true);
         if (dt < keys[keys.length - 1][0]) requestAnimationFrame(step);
       }
       setTimeout(function () { requestAnimationFrame(step); }, 500);
