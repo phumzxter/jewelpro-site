@@ -242,7 +242,10 @@ footer { border-top: 1px solid rgba(239, 235, 226, 0.12); padding: 40px 0 44px; 
   .login { display: none; }
   .nav-cta { gap: 14px; }
   .menu-btn { display: block; }
-  .nav-links { position: absolute; left: 0; right: 0; top: 100%; flex-direction: column; gap: 0; padding: 6px var(--gut) 18px; background: var(--paper); border-bottom: 1px solid var(--line); font-size: 18px; color: var(--ink); visibility: hidden; opacity: 0; transform: translateY(-6px); transition: opacity .25s var(--ease), transform .25s var(--ease), visibility 0s .25s; }
+  .nav-links { position: absolute; left: 0; right: 0; top: 100%; flex-direction: column; gap: 0; padding: 6px var(--gut) 18px; background: var(--paper); border-bottom: 1px solid var(--line); font-size: 18px; color: var(--ink); visibility: hidden; opacity: 0; transform: translateY(-6px); }
+  /* fade only when the menu button is used (site.js adds .menu-anim), so the links don't ghost over the hero while a
+     window is resized or a tablet rotated across 820 px */
+  .nav.menu-anim .nav-links { transition: opacity .25s var(--ease), transform .25s var(--ease), visibility 0s .25s; }
   .nav-links a { padding: 14px 0; border-bottom: 1px solid var(--line); }
   .nav-links a:last-child { border-bottom: 0; }
   .nav-links .m-only { display: block; color: var(--ink-2); }

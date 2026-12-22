@@ -10,9 +10,19 @@
   function onScroll() { if (nav) nav.classList.toggle('scrolled', window.scrollY > 8); }
   window.addEventListener('scroll', onScroll, { passive: true });
   onScroll();
+  var animT = 0;
   function setMenu(open) {
+    if (nav.classList.contains('open') === open) return;
+    // the menu fades only while it is being opened or closed (not when the layout changes under it)
+    nav.classList.add('menu-anim'); clearTimeout(animT);
+    animT = setTimeout(function () { nav.classList.remove('menu-anim'); }, 350);
     nav.classList.toggle('open', open);
     menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+  }
+  // leaving the phone layout with the menu open: close it
+  var phone = window.matchMedia && window.matchMedia('(max-width: 820px)');
+  if (phone && phone.addEventListener && nav && menuBtn) {
+    phone.addEventListener('change', function (e) { if (!e.matches && nav.classList.contains('open')) { nav.classList.remove('open'); menuBtn.setAttribute('aria-expanded', 'false'); } });
   }
   if (nav && menuBtn) {
     menuBtn.addEventListener('click', function () { setMenu(!nav.classList.contains('open')); });
