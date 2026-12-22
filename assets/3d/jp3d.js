@@ -3,7 +3,7 @@
 import * as THREE from 'three';
 import { Stage, frameCamera } from './viewer3d.js';
 
-export async function mount(holder, { glb, cat, look, view, tint = [1.0, 0.8, 0.47], fit = 0.78 }) {
+export async function mount(holder, { glb, cat, look, view, tint = [1.0, 0.8, 0.47], fit = 0.78, centre = '', swap = '', zoom = 0, shift = 0 }) {
   const [catJ, lookJ] = await Promise.all([fetch(cat).then(r => r.json()), fetch(look).then(r => r.json())]);
   const stage = new Stage({ cat: catJ, container: holder, alpha: true, pixelRatio: Math.min(window.devicePixelRatio || 1, 2) });
   stage.ctx.metalEnv = 'room';                 // soft room light: closer to the photo's warm gold than the app's black-flag tent
@@ -11,6 +11,18 @@ export async function mount(holder, { glb, cat, look, view, tint = [1.0, 0.8, 0.
   stage.cam.fov = 24;
   const size = () => { const w = holder.clientWidth || 600, h = holder.clientHeight || w; stage.setSize(w, h); };
   size();
+  if (centre) {                                // the same ring with another main stone ("Change it by saying so"): one file, two rings
+    const load = stage.loader.loadAsync.bind(stage.loader);
+    stage.loader.loadAsync = async u => {
+      const g = await load(u);
+      const [p, q] = swap.split(',');            // two halo colours that trade places
+      g.scene.traverse(o => {
+        o.name = o.name.replace(/^stone__center__[^_~]+(?:_[a-z]+)*(?:~[0-9a-fx]+)*__/, `stone__center__${centre}__`)
+          .replace(/^stone__halo__([a-z_]+?)(~[0-9a-fx~]+)?__/, (m, gem) => gem === p ? `stone__halo__${q}__` : gem === q ? `stone__halo__${p}__` : m);
+      });
+      return g;
+    };
+  }
   await stage.load(glb, lookJ);
   stage.setBackground('transparent');
   // metal colour matched by eye to the photo (paler, warmer than the app's F0)
@@ -27,13 +39,17 @@ export async function mount(holder, { glb, cat, look, view, tint = [1.0, 0.8, 0.
   const R = stage.box.getSize(new THREE.Vector3()).length() / 2;
   const dMin = R / Math.sin(THREE.MathUtils.degToRad(stage.cam.fov) / 2) * fit;
   const dir = stage.cam.position.clone().sub(c).normalize();
-  const dist = Math.max(stage.cam.position.distanceTo(c), dMin);
-  stage.cam.position.copy(c).addScaledVector(dir, dist);
+  // `zoom`: start as close as the still picture (and `shift` mm down in the frame), then open() backs off to turning distance
+  const near = stage.cam.position.distanceTo(c), dist = Math.max(near, dMin), d0 = zoom ? near / zoom : dist;
+  const camUp = new THREE.Vector3(0, 1, 0).applyQuaternion(stage.cam.quaternion);
+  let back = zoom ? 0 : 1;
+  const place = k => { back = k; stage.cam.position.copy(c).addScaledVector(dir, d0 + (dist - d0) * k).addScaledVector(camUp, shift * (1 - k)); };
+  place(back);
   stage.cam.near = dist / 60; stage.cam.far = dist * 20;
   stage.cam.updateProjectionMatrix(); stage.cam.updateMatrixWorld(true);
   const home = stage.group.quaternion.clone();
 
-  let queued = false, vx = 0, vy = 0, spin = null;
+  let queued = false, vx = 0, vy = 0, spin = null, dolly = 0;
   const render = () => { queued = false; stage.render(); };
   const draw = () => { if (!queued) { queued = true; requestAnimationFrame(render); } };
   const qa = new THREE.Quaternion(), up = new THREE.Vector3(), right = new THREE.Vector3();
@@ -71,16 +87,23 @@ export async function mount(holder, { glb, cat, look, view, tint = [1.0, 0.8, 0.
         requestAnimationFrame(step);
       });
     },
+    // back off from the still picture's distance to where the whole piece can turn without leaving the frame
+    open(ms = 900) {
+      if (!zoom) return;
+      const id = ++dolly, a = back, t0 = performance.now();
+      const step = t => { if (id !== dolly) return; const k = Math.min(1, (t - t0) / ms); place(a + (1 - a) * (1 - Math.pow(1 - k, 3))); draw(); if (k < 1) requestAnimationFrame(step); };
+      requestAnimationFrame(step);
+    },
     drag(dx, dy) { if (spin) { cancelAnimationFrame(spin); spin = null; } vx = dx; vy = dy; turn(dx, dy); },
     release() { if (!spin) spin = requestAnimationFrame(coast); },
     // back to the photo's view, eased
     home(ms = 450) {
       if (spin) { cancelAnimationFrame(spin); spin = null; }
-      const from = stage.group.quaternion.clone(), t0 = performance.now();
+      const from = stage.group.quaternion.clone(), t0 = performance.now(), b0 = back; dolly++;
       return new Promise(res => {
         const step = t => {
           const k = Math.min(1, (t - t0) / ms), e = 1 - Math.pow(1 - k, 3);
-          stage.group.quaternion.slerpQuaternions(from, home, e); stage.render();
+          stage.group.quaternion.slerpQuaternions(from, home, e); if (zoom) place(b0 * (1 - e)); stage.render();
           k < 1 ? requestAnimationFrame(step) : res();
         };
         requestAnimationFrame(step);

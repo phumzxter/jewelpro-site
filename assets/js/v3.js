@@ -3,7 +3,7 @@
   var doc = document.documentElement;
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var canWatch = 'IntersectionObserver' in window;
-  var MOD = '../3d/jp3d.js?v=202612220900';
+  var MOD = '../3d/jp3d.js?v=202612230900';
 
   // Dark mode: the button flips it and remembers the choice; with no saved choice the page follows the device
   var themeBtn = document.querySelector('.theme-btn'), themeMeta = document.querySelector('meta[name="theme-color"]');
@@ -62,7 +62,7 @@
         var d = (opts.data || box).dataset;
         var v = d.view.split(',').map(Number), tint = d.tint.split(',').map(Number);
         loading = import(MOD).then(function (m) {
-          return m.mount(holder, { glb: d.glb, cat: d.cat, look: d.look, tint: wantTint || tint, fit: opts.fit || 0.78, view: { az: v[0], el: v[1], roll: v[2] } });
+          return m.mount(holder, { glb: d.glb, cat: d.cat, look: d.look, tint: wantTint || tint, centre: d.centre || '', swap: d.swap || '', zoom: +d.zoom || 0, shift: +d.shift || 0, fit: opts.fit || 0.78, view: { az: v[0], el: v[1], roll: v[2] } });
         }).then(function (x) { v3 = x; return x; }, function (err) { console.warn('3D view unavailable', err); if (btn) btn.hidden = true; return null; });
       }
       return loading;
@@ -76,6 +76,8 @@
         host.classList.add('is3d');
         if (txt) txt.textContent = opts.back || 'Back';
         if (btn && opts.backLabel) btn.setAttribute('aria-label', opts.backLabel);
+        if (x.open) x.open(reduce ? 1 : 900);
+        if (opts.turnTint) x.tint(opts.turnTint, 900);
         if (!quiet && !reduce) x.pose(opts.pose ? opts.pose[0] : 70, opts.pose ? opts.pose[1] : -90, 1100);   // a slow tip towards a three-quarter view
         return x;
       });
@@ -85,10 +87,12 @@
       is3d = false;
       if (txt) txt.textContent = opts.label || '3D';
       if (btn && opts.frontLabel) btn.setAttribute('aria-label', opts.frontLabel);
+      if (v3 && opts.turnTint) v3.tint((opts.data || box).dataset.tint.split(',').map(Number));
       (v3 ? v3.home() : Promise.resolve()).then(function () { if (!is3d) { host.classList.remove('is3d'); if (opts.onLeave) opts.onLeave(); } });
     }
     if (btn) btn.addEventListener('click', function () { if (is3d) leave(); else enter(); });
     box.addEventListener('pointerdown', function (e) {
+      if (opts.ready && !opts.ready()) return;
       if ((btn && btn.contains(e.target)) || (e.button !== undefined && e.button !== 0)) return;
       drag = { id: e.pointerId, x: e.clientX, y: e.clientY, lx: e.clientX, ly: e.clientY, live: e.pointerType === 'mouse' };
       if (drag.live) { e.preventDefault(); if (is3d) { box.setPointerCapture(e.pointerId); box.classList.add('dragging'); } }
@@ -164,13 +168,13 @@
     // on bigger screens download (not prepare) the 3D files once the page has settled, so the model opens quickly
     if (window.matchMedia('(min-width: 1001px) and (pointer: fine)').matches) {
       window.addEventListener('load', function () { setTimeout(function () {
-        [flow.dataset.glb, flow.dataset.cat, flow.dataset.look, 'assets/3d/jp3d.js?v=202612220900'].forEach(function (u) { fetch(u).catch(function () {}); });
+        [flow.dataset.glb, flow.dataset.cat, flow.dataset.look, 'assets/3d/jp3d.js?v=202612230900'].forEach(function (u) { fetch(u).catch(function () {}); });
       }, 3500); });
     }
   }
 
   // Gallery models
-  document.querySelectorAll('.tile.m3d').forEach(function (tile) {
+  document.querySelectorAll('.pair .tile.m3d').forEach(function (tile) {
     model3d(tile, tile.querySelector('.stage3d'), tile.querySelector('.turn'), {
       fit: 0.98, label: '3D', back: 'Back', frontLabel: 'Turn this model in 3D', backLabel: 'Back to the picture', pose: [120, 0]
     });
@@ -180,14 +184,25 @@
   var prompt = document.getElementById('prompt'), pics = document.getElementById('saypics');
   if (prompt && pics) {
     var typed = prompt.querySelector('.typed'), full = prompt.dataset.text, busy = false;
+    // the finished ring is the real model: once the change has played it opens in 3D by itself on computers;
+    // on phones the button or a sideways drag opens it (the files are only downloaded then)
+    var tile = pics.querySelector('.tile'), auto = window.matchMedia('(min-width: 1001px) and (pointer: fine)').matches;
+    var ring = model3d(tile, tile.querySelector('.stage3d'), tile.querySelector('.turn'), {
+      fit: 0.86, label: 'Turn in 3D', back: 'Back', pose: [90, -185], turnTint: [0.62, 0.614, 0.6],      // the picture's metal is matched face-on; turned, platinum is brighter
+      ready: function () { return !busy && pics.classList.contains('done'); }
+    });
+    function finished() { busy = false; if (auto) ring.enter(); }
     function play() {
       if (busy) return; busy = true;
+      if (ring && ring.on()) { ring.leave(); setTimeout(type, 700); } else type();     // back to the picture first
+    }
+    function type() {
       pics.classList.remove('done'); typed.textContent = '';
       var i = 0;
       (function key() {
         typed.textContent = full.slice(0, ++i);
         if (i < full.length) setTimeout(key, 38 + Math.random() * 60);
-        else setTimeout(function () { pics.classList.add('done'); busy = false; }, 450);
+        else setTimeout(function () { pics.classList.add('done'); setTimeout(finished, 1250); }, 450);
       })();
     }
     if (reduce || !canWatch) pics.classList.add('done');
@@ -196,7 +211,6 @@
       var pio = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { pio.disconnect(); setTimeout(play, 350); } }, { threshold: 0.55 });
       pio.observe(pics);
       prompt.addEventListener('click', play);
-      pics.addEventListener('click', play);
     }
   }
 

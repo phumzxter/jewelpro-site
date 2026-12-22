@@ -251,7 +251,10 @@ h1 span { display: inline-block; white-space: nowrap; }
 .tile.m3d .still { position: relative; transition: opacity .35s ease; }
 .tile.m3d.is3d { cursor: grab; }
 .tile.m3d.is3d.dragging { cursor: grabbing; }
-.tile.m3d .turn { right: 10px; bottom: 10px; padding: 0 14px; gap: 6px; }
+.say-pics .stage3d { z-index: 1; pointer-events: none; }
+.say-pics .turn { right: 12px; bottom: 12px; opacity: 0; visibility: hidden; transition: opacity .3s ease, visibility 0s .3s, transform .2s ease; }
+.say-pics.done .turn { opacity: 1; visibility: visible; transition: opacity .3s ease 1.1s, transform .2s ease; }
+.pair .tile.m3d .turn { right: 10px; bottom: 10px; padding: 0 14px; gap: 6px; }
 .pair figcaption { margin-top: 14px; font-size: 16px; color: var(--ink-2); }
 
 /* Pricing */
