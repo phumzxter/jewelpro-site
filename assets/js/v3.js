@@ -198,11 +198,18 @@
     }
     function type() {
       pics.classList.remove('done'); typed.textContent = '';
+      var pic = pics.querySelector('.after'), ready = false;      // the change never plays before its picture has arrived
+      pic.loading = 'eager';
+      var got = pic.decode ? pic.decode().catch(function () {}) : Promise.resolve();
+      Promise.race([got, new Promise(function (r) { setTimeout(r, 8000); })]).then(function () { ready = true; });
       var i = 0;
       (function key() {
         typed.textContent = full.slice(0, ++i);
         if (i < full.length) setTimeout(key, 38 + Math.random() * 60);
-        else setTimeout(function () { pics.classList.add('done'); setTimeout(finished, 1250); }, 450);
+        else setTimeout(function change() {
+          if (!ready) { setTimeout(change, 60); return; }
+          pics.classList.add('done'); setTimeout(finished, 1250);
+        }, 450);
       })();
     }
     if (reduce || !canWatch) pics.classList.add('done');
