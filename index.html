@@ -26,9 +26,9 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="assets/img/hero-model.webp?v=202612131010">
-<link rel="stylesheet" href="assets/css/v3.css?v=202612230900">
+<link rel="stylesheet" href="assets/css/v3.css?v=202612271900">
 <script type="importmap">{"imports":{"three":"./assets/3d/three.module.min.js","three/addons/":"./assets/3d/addons/"}}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"jewelpro.ai","applicationCategory":"DesignApplication","operatingSystem":"Web, macOS","description":"AI jewelry CAD that turns a photo into a watertight, castable 3D model.","url":"https://jewelpro.ai/","offers":[{"@type":"Offer","name":"Free","price":"0","priceCurrency":"USD"},{"@type":"Offer","name":"Silver","price":"2.99","priceCurrency":"USD"},{"@type":"Offer","name":"Gold","price":"9.99","priceCurrency":"USD"},{"@type":"Offer","name":"Platinum","price":"24.99","priceCurrency":"USD"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"jewelpro.ai","applicationCategory":"DesignApplication","operatingSystem":"Web, macOS","description":"AI jewelry CAD that turns a photo into a watertight, castable 3D model.","url":"https://jewelpro.ai/","offers":[{"@type":"Offer","name":"Free","price":"0","priceCurrency":"USD"},{"@type":"Offer","name":"Starter, 3 models","price":"12","priceCurrency":"USD"},{"@type":"Offer","name":"Studio, 12 models","price":"36","priceCurrency":"USD"},{"@type":"Offer","name":"Pro, 40 models","price":"99","priceCurrency":"USD"}]}</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -37,16 +37,18 @@
   <div class="wrap nav-in">
     <a class="brand" href="#top" aria-label="jewelpro.ai home"><img class="l-light" src="assets/logo.svg?v=202612131010" alt="jewelpro.ai" width="143" height="27"><img class="l-dark" src="assets/logo-light.svg?v=202612131010" alt="" width="143" height="27"></a>
     <nav class="nav-links" id="menu" aria-label="Sections">
+      <a href="jewelgen.html">JewelGen</a>
+      <a href="studio.html">Studio</a>
       <a href="#castable">Casting</a>
       <a href="#gallery">Gallery</a>
       <a href="#pricing">Pricing</a>
       <a href="#faq">FAQ</a>
-      <a class="m-only" href="https://jewelpro.ai/pages/login">Log in</a>
+      <a class="m-only" href="https://app.jewelpro.ai/">Sign in</a>
     </nav>
     <div class="nav-cta">
       <button class="theme-btn" type="button" aria-label="Dark mode" aria-pressed="false"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="7.25" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M9 1.75a7.25 7.25 0 0 1 0 14.5z" fill="currentColor"/></svg></button>
-      <a class="login" href="https://jewelpro.ai/pages/login">Log in</a>
-      <a class="btn btn-sm" href="https://jewelpro.ai/pages/login">Try free</a>
+      <a class="login" href="https://app.jewelpro.ai/">Sign in</a>
+      <a class="btn btn-sm" href="https://app.jewelpro.ai/">Try free</a>
       <button class="menu-btn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu"><span></span><span></span></button>
     </div>
   </div>
@@ -61,8 +63,8 @@
     <div class="hero-sub">
       <p class="lede">Upload a photo of a ring. Get a solid, measured 3D model you can cast, in minutes.</p>
       <div class="cta-row">
-        <a class="btn" href="https://jewelpro.ai/pages/login">Try free <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10m-4-4 4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.3"/></svg></a>
-        <span class="cta-note">160 free credits to start</span>
+        <a class="btn" href="https://app.jewelpro.ai/">Try free <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10m-4-4 4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.3"/></svg></a>
+        <span class="cta-note">Your first model is free</span>
       </div>
     </div>
 
@@ -213,38 +215,42 @@
   </div>
 </section>
 
-<!-- Pricing -->
+<!-- Pricing: the packs in backend/jewelcad/pay.py; tests/site_check.py compares them -->
 <section class="sec tint" id="pricing">
   <div class="wrap">
     <div class="head">
-      <h2 class="rv">Start free.</h2>
-      <p class="lede rv">Every account starts with 160 credits.</p>
+      <h2 class="rv">Pay per model.</h2>
+      <p class="lede rv">Your first one is free. No subscription.</p>
     </div>
-    <div class="plans"><article class="plan rv"><h3>Free</h3><div class="price">$0</div><div class="cr">160 credits to start</div><ul><li>JewelGen 3D: photo or text to model</li><li>AI Photo Studio, images</li><li>3D Model Viewer</li></ul><a class="btn btn-line" href="https://jewelpro.ai/pages/login">Start free</a></article><article class="plan rv"><h3>Silver</h3><div class="price">$2.99<sub>/mo</sub></div><div class="cr">400 credits a month</div><ul><li>Everything in Free</li><li>AI Photo Studio, images and video</li></ul><a class="btn btn-line" href="https://jewelpro.ai/pages/login">Choose Silver</a></article><article class="plan best rv"><span class="flag">Best value</span><h3>Gold</h3><div class="price">$9.99<sub>/mo</sub></div><div class="cr">2,000 credits a month</div><ul><li>Everything in Silver</li><li>Shareable link for the 3D Model Viewer</li></ul><a class="btn btn-bone" href="https://jewelpro.ai/pages/login">Choose Gold</a></article><article class="plan rv"><h3>Platinum</h3><div class="price">$24.99<sub>/mo</sub></div><div class="cr">6,000 credits a month</div><ul><li>Everything in Gold</li><li>Lower credit cost on every generation</li></ul><a class="btn btn-line" href="https://jewelpro.ai/pages/login">Choose Platinum</a></article></div>
+    <div class="plans">
+      <article class="plan rv"><h3>Free</h3><div class="price">$0</div><div class="cr">1 model</div><ul><li>10 typed changes included</li><li>Every download, STL to Rhino</li><li>Designing by hand, as much as you like</li></ul><a class="btn btn-line" href="https://app.jewelpro.ai/">Start free</a></article>
+      <article class="plan rv"><h3>Starter</h3><div class="price">$12</div><div class="cr">3 models</div><ul><li>$4.00 per model</li><li>10 typed changes with each</li></ul><a class="btn btn-line" href="https://app.jewelpro.ai/">Get Starter</a></article>
+      <article class="plan rv"><h3>Studio</h3><div class="price">$36</div><div class="cr">12 models</div><ul><li>$3.00 per model</li><li>10 typed changes with each</li></ul><a class="btn btn-line" href="https://app.jewelpro.ai/">Get Studio</a></article>
+      <article class="plan best rv"><span class="flag">Lowest per model</span><h3>Pro</h3><div class="price">$99</div><div class="cr">40 models</div><ul><li>$2.48 per model</li><li>10 typed changes with each</li></ul><a class="btn btn-bone" href="https://app.jewelpro.ai/">Get Pro</a></article>
+    </div>
 
     <div class="price-more rv">
       <div>
-        <h3>Credits per generation</h3>
+        <h3>What a model includes</h3>
         <table>
-          <thead><tr><th scope="col">Generation</th><th scope="col">Free, Silver, Gold</th><th scope="col">Platinum</th></tr></thead>
           <tbody>
-            <tr><th scope="row">Text to 3D model</th><td>40 credits</td><td>30 credits</td></tr>
-            <tr><th scope="row">Image to 3D model</th><td>80 credits</td><td>70 credits</td></tr>
-            <tr><th scope="row">Text to design image</th><td>20 credits</td><td>15 credits</td></tr>
-            <tr><th scope="row">Photo to video</th><td>120 credits</td><td>110 credits</td></tr>
+            <tr><th scope="row">A 3D model from your photo or description</th><td>1 credit</td></tr>
+            <tr><th scope="row">10 typed changes to it, within 30 days</th><td>included</td></tr>
+            <tr><th scope="row">STL, 3MF, STEP and 3DM files</th><td>included</td></tr>
+            <tr><th scope="row">Weights, stone list, quote sheet, casting checks</th><td>included</td></tr>
           </tbody>
         </table>
       </div>
       <div>
-        <h3>Top-ups</h3>
+        <h3>Always free</h3>
         <ul class="tops">
-          <li><b>$1</b><span>120 credits</span></li>
-          <li><b>$5</b><span>700 credits</span></li>
-          <li><b>$10</b><span>1,500 credits</span></li>
+          <li>Designing by hand with the sliders</li>
+          <li>Saving designs to your account</li>
+          <li>Downloading your files again</li>
         </ul>
       </div>
     </div>
-    <p class="fine">Prices in US dollars. Plans are billed monthly and plan credits expire at the end of each billing cycle. Top-up credits do not expire.</p>
+    <p class="fine">Prices in US dollars; sales tax or VAT may be added. One payment, nothing renews. Packs are shown in the app as credits: one credit makes one model, and credits do not expire. If no model comes out, the credit goes back to you. When they are used up, buy another pack or go on designing by hand. See the <a href="refunds.html">refund policy</a>. Payments are handled by Paddle.</p>
   </div>
 </section>
 
@@ -252,7 +258,7 @@
 <section class="sec" id="faq">
   <div class="wrap faq-grid">
     <h2 class="rv">Questions</h2>
-    <div class="faq rv"><details><summary>Can I cast straight from the file?<i aria-hidden="true"></i></summary><p>The files are made for it: one watertight piece, a seat under every stone, and a casting version with open claws. Still, have a jeweler or caster check every model first.</p></details><details><summary>How close will it be to my photo?<i aria-hidden="true"></i></summary><p>It rebuilds the design; it is not a scan. Sizes read from a photo are estimates, so add the ones you know.</p></details><details><summary>What can it build?<i aria-hidden="true"></i></summary><p>Rings above all: solitaires, halos, three-stone, pav&eacute;, eternity bands and signets. Also pendants, stud earrings, hoops and brooches.</p></details><details><summary>Do I need to know CAD?<i aria-hidden="true"></i></summary><p>No. Change a design with simple controls, or type what you want.</p></details></div>
+    <div class="faq rv"><details><summary>Can I cast straight from the file?<i aria-hidden="true"></i></summary><p>The files are made for it: one watertight piece, a seat under every stone, and a casting version with open claws. Still, have a jeweler or caster check every model first.</p></details><details><summary>How close will it be to my photo?<i aria-hidden="true"></i></summary><p>It rebuilds the design; it is not a scan. Sizes read from a photo are estimates, so add the ones you know.</p></details><details><summary>What can it build?<i aria-hidden="true"></i></summary><p>Rings above all: solitaires, halos, three-stone, pav&eacute;, eternity bands and signets. Also bracelets, bangles, necklaces, pendants, earrings, brooches, cufflinks and tie bars.</p></details><details><summary>Do I need to know CAD?<i aria-hidden="true"></i></summary><p>No. Change a design with simple controls, or type what you want.</p></details><details><summary>What happens to my photo?<i aria-hidden="true"></i></summary><p>It is sent to an AI provider, Anthropic, to be read. We do not save it on our server. More in the <a href="privacy.html">privacy policy</a>.</p></details></div>
   </div>
 </section>
 
@@ -261,8 +267,8 @@
     <div>
       <h2 class="rv">Bring a photo.<br>Leave with a model.</h2>
       <div class="cta-row rv">
-        <a class="btn btn-bone" href="https://jewelpro.ai/pages/login">Try free <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10m-4-4 4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.3"/></svg></a>
-        <span class="cta-note">160 free credits to start</span>
+        <a class="btn btn-bone" href="https://app.jewelpro.ai/">Try free <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10m-4-4 4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.3"/></svg></a>
+        <span class="cta-note">Your first model is free</span>
       </div>
     </div>
     <img src="assets/img/b12-beauty-dark.webp?v=202612131010" alt="Gold dome ring with a flush-set oval red stone and scattered diamonds" width="900" height="900" loading="lazy" decoding="async">
@@ -275,10 +281,10 @@
     <img src="assets/logo-light.svg?v=202612131010" alt="jewelpro.ai" width="127" height="24" loading="lazy">
     <nav aria-label="Footer">
       <a href="#pricing">Pricing</a>
-      <a href="https://jewelpro.ai/pages/about">About</a>
-      <a href="https://jewelpro.ai/pages/guide">User guide</a>
-      <a href="https://jewelpro.ai/blog">Blog</a>
-      <a href="https://jewelpro.ai/pages/contact">Contact</a>
+      <a href="terms.html">Terms</a>
+      <a href="privacy.html">Privacy</a>
+      <a href="refunds.html">Refunds</a>
+      <a href="terms.html#contact">Contact</a>
     </nav>
     <p class="legal">&copy; 2026 jewelpro.ai</p>
   </div>
