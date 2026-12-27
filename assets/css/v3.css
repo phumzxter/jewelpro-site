@@ -475,3 +475,26 @@ html[data-theme="dark"] :is(.duo .tile, .metals .tile) { filter: brightness(0.93
   .scenes ul { grid-template-columns: 1fr; }
   .scenes .shapes { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
+/* Studio: the two tools, and lists on a dark section */
+.tools { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(14px, 2vw, 28px); margin-top: clamp(34px, 4.4vw, 64px); }
+.tool { background: var(--card); border-radius: var(--r); padding: clamp(24px, 3vw, 44px); display: flex; flex-direction: column; }
+.tool .num { display: block; font: 400 12px/1 var(--mono); letter-spacing: 0.14em; color: var(--gold); margin-bottom: 16px; }
+.tool h2 { font-size: clamp(40px, 5vw, 72px); }
+.t-io { margin-top: 14px; font: 400 12px/1.7 var(--mono); letter-spacing: 0.04em; color: var(--ink-3); }
+.t-io span { display: inline-block; margin-right: 16px; }
+.t-io b { font-weight: 500; color: var(--ink); text-transform: uppercase; letter-spacing: 0.12em; margin-right: 6px; }
+.tool .prompt { max-width: none; margin-top: 26px; }
+.tool .p-line { font-size: clamp(15px, 1.35vw, 18px); min-height: 60px; line-height: 1.25; padding-top: 8px; padding-bottom: 8px; }
+.picks { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 26px; }
+.picks div { border: 1px solid var(--line-2); border-radius: 12px; padding: 16px 16px 18px; }
+.picks b { display: block; font-weight: 300; font-size: clamp(22px, 2.2vw, 30px); letter-spacing: -0.02em; line-height: 1.1; }
+.picks span { display: block; margin-top: 8px; color: var(--ink-2); font-size: 15px; line-height: 1.4; }
+.tool ul { margin-top: auto; padding-top: 26px; display: grid; gap: 0; }
+.tool li { padding: 11px 0; border-top: 1px solid var(--line); color: var(--ink-2); font-size: 16px; }
+.nums-txt .btn { margin-top: 10px; }
+.dark .plain { border-top-color: rgba(239, 235, 226, 0.5); }
+.dark .plain li { color: var(--bone-2); border-bottom-color: rgba(239, 235, 226, 0.16); }
+.dark .plain b { color: var(--bone); }
+.dark .kicker { color: var(--gold-soft); margin-bottom: 0; }
+@media (max-width: 860px) { .tools { grid-template-columns: 1fr; } }
+@media (max-width: 600px) { .picks { grid-template-columns: 1fr; } .hero.sub h1 { font-size: clamp(32px, 9.4vw, 44px); } .hero.sub h1 span { white-space: normal; } }
