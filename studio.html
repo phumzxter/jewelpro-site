@@ -18,7 +18,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/v3.css?v=202612272200">
+<link rel="stylesheet" href="assets/css/site.css?v=202612280300">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -32,12 +32,12 @@
       <a href="index.html#gallery">Gallery</a>
       <a href="index.html#pricing">Pricing</a>
       <a href="index.html#faq">FAQ</a>
-      <a class="m-only" href="https://app.jewelpro.ai/">Sign in</a>
+      <a class="m-only" href="soon.html">Sign in</a>
     </nav>
     <div class="nav-cta">
       <button class="theme-btn" type="button" aria-label="Dark mode" aria-pressed="false"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="7.25" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M9 1.75a7.25 7.25 0 0 1 0 14.5z" fill="currentColor"/></svg></button>
-      <a class="login" href="https://app.jewelpro.ai/">Sign in</a>
-      <a class="btn btn-sm" href="https://app.jewelpro.ai/">Try free</a>
+      <a class="login" href="soon.html">Sign in</a>
+      <a class="btn btn-sm" href="soon.html">Try free</a>
       <button class="menu-btn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu"><span></span><span></span></button>
     </div>
   </div>
@@ -51,7 +51,7 @@
     <div class="hero-sub">
       <p class="lede">Studio makes marketing pictures and videos of jewelry with AI. Describe a piece to see it, or upload a photo to get a video. No photographer, no models.</p>
       <div class="cta-row">
-        <a class="btn" href="https://app.jewelpro.ai/">Open Studio <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10m-4-4 4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.3"/></svg></a>
+        <a class="btn" href="soon.html">Open Studio <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10m-4-4 4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.3"/></svg></a>
         <span class="cta-note">No shoot needed</span>
       </div>
     </div>
@@ -64,6 +64,7 @@
           <span class="p-label">You type</span>
           <span class="p-line"><span class="typed">Oval diamond ring, white gold, two pear side stones.</span><i class="caret" aria-hidden="true"></i></span>
         </div>
+        <figure class="shotpic"><img src="assets/img/st-picture-ring.webp?v=202612280300" alt="A photorealistic picture of an oval diamond ring in white gold with two pear side stones" width="900" height="900"><figcaption>The picture it made</figcaption></figure>
         <ul>
           <li>See a design idea before anything is built</li>
           <li>Product pictures on a clean background</li>
@@ -75,8 +76,8 @@
         <h2>Video</h2>
         <p class="t-io"><span><b>In</b> a photo of the piece</span> <span><b>Out</b> a short video</span></p>
         <div class="picks">
-          <div><b>360&deg;</b><span>A clean product video. The piece turns all the way round.</span></div>
-          <div><b>On a model</b><span>The piece worn and in motion. No models required.</span></div>
+          <div><video src="assets/video/st-360.mp4?v=202612280300" poster="assets/img/st-video-360.webp?v=202612280300" width="720" height="720" autoplay muted loop playsinline preload="metadata" aria-label="A ring turning all the way round"></video><b>360&deg;</b><span>A clean product video. The piece turns all the way round.</span></div>
+          <div><img src="assets/img/st-video-model.webp?v=202612280300" alt="A diamond necklace worn by a model" width="742" height="896" loading="lazy" decoding="async"><b>On a model</b><span>The piece worn and in motion. No models required.</span></div>
         </div>
         <ul>
           <li>Start from a photo you already have</li>
@@ -87,7 +88,18 @@
   </div>
 </section>
 
-<section class="sec tint" id="how">
+<section class="sec tint" id="made">
+  <div class="wrap">
+    <div class="head"><h2 class="rv">Made with Studio.</h2><p class="lede rv">On a hand, on a plain backdrop, in any metal. None of these needed a camera.</p></div>
+    <div class="made">
+      <figure class="rv"><div class="tile"><img src="assets/img/st-scene-hand.webp?v=202612280300" alt="A pink stone cluster ring worn on a hand" width="900" height="900" loading="lazy" decoding="async"></div><figcaption>On a hand</figcaption></figure>
+      <figure class="rv" style="--d:.07s"><div class="tile"><img src="assets/img/st-product-band.webp?v=202612280300" alt="A yellow gold band set with mixed-cut diamonds on a grey backdrop" width="900" height="900" loading="lazy" decoding="async"></div><figcaption>Product picture</figcaption></figure>
+      <figure class="rv" style="--d:.14s"><div class="tile"><img src="assets/img/st-scene-pearl.webp?v=202612280300" alt="A gold ring with a pearl worn on a hand" width="900" height="900" loading="lazy" decoding="async"></div><figcaption>On a hand</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="how">
   <div class="wrap">
     <div class="head"><h2 class="rv">How it works.</h2></div>
     <ol class="ways">
@@ -98,7 +110,7 @@
   </div>
 </section>
 
-<section class="sec" id="scenes">
+<section class="sec tint" id="scenes">
   <div class="wrap nums">
     <div class="nums-txt">
       <h2 class="rv">Pick<br>a setting.</h2>
@@ -133,6 +145,15 @@
   </div>
 </section>
 
+<section class="sec" id="inside">
+  <div class="wrap">
+    <div class="head"><h2 class="rv">Inside Studio.</h2><p class="lede rv">Pick a video on the left and watch it play your own piece.</p></div>
+    <div class="screens one">
+      <figure class="screen rv"><div class="frame"><img src="assets/img/ui-studio.webp?v=202612280300" alt="The Studio screen: a video preview and ready-made videos on the left, the 3D model on the right" width="1600" height="1000" loading="lazy" decoding="async"></div><figcaption><b>Studio</b> ready-made videos of your piece, beside the live model</figcaption></figure>
+    </div>
+  </div>
+</section>
+
 <section class="sec tint" id="with-jewelgen">
   <div class="wrap nums">
     <div class="nums-txt">
@@ -153,7 +174,7 @@
     <div>
       <h2 class="rv">Skip the photo shoot.</h2>
       <div class="cta-row rv">
-        <a class="btn btn-bone" href="https://app.jewelpro.ai/">Open Studio <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10m-4-4 4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.3"/></svg></a>
+        <a class="btn btn-bone" href="soon.html">Open Studio <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10m-4-4 4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.3"/></svg></a>
         <span class="cta-note">Pictures and video, made by AI</span>
       </div>
     </div>
@@ -175,6 +196,6 @@
     <p class="legal">&copy; 2026 jewelpro.ai</p>
   </div>
 </footer>
-<script src="assets/js/v3.js?v=202612231000" defer></script>
+<script src="assets/js/site.js?v=202612280100" defer></script>
 </body>
 </html>

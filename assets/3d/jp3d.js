@@ -1,4 +1,4 @@
-// Landing page v3: the real 3D model, turned by dragging, with a metal colour that can be changed. Uses the app's own viewer (viewer3d.js),
+// Landing page: the real 3D model, turned by dragging, with a metal colour that can be changed. Uses the app's own viewer (viewer3d.js),
 // so the stones are ray-traced the same way. Loaded on demand by site.js.
 import * as THREE from 'three';
 import { Stage, frameCamera } from './viewer3d.js';

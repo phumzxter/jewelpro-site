@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Coming soon | jewelpro.ai</title>
+<meta name="description" content="The new jewelpro.ai app is coming soon.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#050505">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  html, body { height: 100%; margin: 0; background: #050505; color: #e9e4d9; overflow: hidden; }
+  body { font: 400 12px/1 "DM Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace; -webkit-font-smoothing: antialiased; }
+  canvas { position: fixed; inset: 0; width: 100%; height: 100%; display: block; }
+  a { color: inherit; text-decoration: none; }
+  .top { position: fixed; z-index: 2; left: 0; right: 0; top: 0; display: flex; justify-content: space-between; align-items: center; padding: max(22px, env(safe-area-inset-top)) clamp(20px, 4vw, 44px) 0; }
+  .top img { display: block; width: 118px; height: auto; opacity: 0.9; }
+  .back { letter-spacing: 0.16em; text-transform: uppercase; opacity: 0.55; padding: 14px 0 14px 14px; transition: opacity .2s; }
+  .back:hover, .back:focus-visible { opacity: 1; }
+  .foot { position: fixed; z-index: 2; left: 0; right: 0; bottom: 0; text-align: center; padding: 0 20px max(38px, calc(env(safe-area-inset-bottom) + 26px)); pointer-events: none; }
+  .what { height: 12px; letter-spacing: 0.5em; text-indent: 0.5em; text-transform: uppercase; color: #a8814c; transition: opacity .45s ease; }
+  .what.off { opacity: 0; }
+  h1 { margin: 18px 0 0; font: inherit; letter-spacing: 0.9em; text-indent: 0.9em; text-transform: uppercase; }
+  :focus-visible { outline: 1px solid #d2ac74; outline-offset: 4px; }
+</style>
+<script type="importmap">{"imports":{"three":"./assets/3d/three.module.min.js","three/addons/":"./assets/3d/addons/"}}</script>
+</head>
+<body>
+<canvas id="c" aria-hidden="true"></canvas>
+<header class="top">
+  <a href="index.html" aria-label="jewelpro.ai home"><img src="assets/logo-light.svg?v=202612131010" alt="jewelpro.ai" width="143" height="27"></a>
+  <a class="back" href="index.html">Back</a>
+</header>
+<main class="foot">
+  <p class="what" id="what" aria-live="polite">Ring</p>
+  <h1>Coming soon</h1>
+</main>
+<script type="module" src="assets/js/soon.js?v=202612280400"></script>
+</body>
+</html>
